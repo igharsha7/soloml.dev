@@ -1,9 +1,8 @@
 "use client"
 
-import { useState, useRef } from "react"
+import { useState } from "react"
 import { cn } from "@/lib/utils"
 import { Github, Star, GitFork, ExternalLink, Sparkles } from "lucide-react"
-import { motion, useScroll, useTransform } from "framer-motion"
 
 const projects = [
   {
@@ -121,42 +120,20 @@ const filters = ["all", "shipped", "in-progress", "archived"]
 
 export function ProjectsGrid() {
   const [activeFilter, setActiveFilter] = useState("all")
-  const containerRef = useRef<HTMLDivElement>(null)
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"]
-  })
-
-  // Parallax transforms for different elements
-  const headerY = useTransform(scrollYProgress, [0, 1], [80, -40])
-  const filtersY = useTransform(scrollYProgress, [0, 1], [60, -30])
-  const buttonY = useTransform(scrollYProgress, [0, 1], [100, -50])
-  
-  // Card parallax - alternating speeds for depth
-  const cardY1 = useTransform(scrollYProgress, [0, 1], [120, -60])
-  const cardY2 = useTransform(scrollYProgress, [0, 1], [160, -80])
-  const cardY3 = useTransform(scrollYProgress, [0, 1], [140, -70])
 
   const filteredProjects =
     activeFilter === "all" ? projects.slice(0, 6) : projects.filter((p) => p.status === activeFilter).slice(0, 6)
-  
-  // Get parallax transform based on card index
-  const getCardY = (index: number) => {
-    const transforms = [cardY1, cardY2, cardY3, cardY1, cardY2, cardY3]
-    return transforms[index % 6]
-  }
 
   return (
-    <section id="projects" className="px-4 sm:px-6 py-20 sm:py-28 overflow-hidden">
-      <div ref={containerRef} className="mx-auto max-w-7xl">
+    <section id="projects" className="px-4 sm:px-6 py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl">
         <div className="mb-10 sm:mb-14 flex flex-col gap-6 sm:gap-8 sm:flex-row sm:items-end sm:justify-between">
-          <motion.div style={{ y: headerY }} className="space-y-3">
+          <div className="space-y-3">
             <p className="font-mono text-xs uppercase tracking-[0.25em] sm:tracking-[0.35em] text-primary">Artifacts</p>
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">Projects</h2>
-          </motion.div>
+          </div>
 
-          <motion.div style={{ y: filtersY }} className="flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:flex-wrap scrollbar-hide">
+          <div className="flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:flex-wrap scrollbar-hide">
             {filters.map((filter) => (
               <button
                 key={filter}
@@ -171,13 +148,12 @@ export function ProjectsGrid() {
                 {filter}
               </button>
             ))}
-          </motion.div>
+          </div>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project, index) => (
-            <motion.article
-              style={{ y: getCardY(index) }}
+          {filteredProjects.map((project) => (
+            <article
               key={project.id}
               className={cn(
                 "group relative overflow-hidden rounded-xl border bg-card/20 backdrop-blur-sm p-6 sm:p-7 transition-all duration-400 active:scale-[0.99] hover-lift hover:border-primary/40 hover:bg-card/40",
@@ -289,14 +265,11 @@ export function ProjectsGrid() {
               </div>
 
               <div className="absolute bottom-0 left-0 h-1 w-0 bg-gradient-to-r from-primary via-primary/80 to-transparent transition-all duration-500 group-hover:w-full" />
-            </motion.article>
+            </article>
           ))}
         </div>
 
-        <motion.div
-          style={{ y: buttonY }}
-          className="mt-16 flex justify-center"
-        >
+        <div className="mt-16 flex justify-center">
           <a
             href="/projects"
             className="group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-xl border border-border bg-card/50 glass px-8 py-4 font-mono text-sm text-muted-foreground transition-all duration-300 hover:border-primary/50 hover:text-primary hover:bg-primary/5 active:scale-[0.98]"
@@ -304,7 +277,7 @@ export function ProjectsGrid() {
             <span className="relative z-10">view all projects</span>
             <span className="relative z-10 transition-transform duration-300 group-hover:translate-x-1">→</span>
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

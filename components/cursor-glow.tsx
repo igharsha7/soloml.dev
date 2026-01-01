@@ -1,22 +1,35 @@
 "use client"
 
-import { useEffect, useState, useCallback } from "react"
+import { useEffect, useState, useCallback, useRef } from "react"
 
 export function CursorGlow() {
   const [position, setPosition] = useState({ x: 0, y: 0 })
-  const [isVisible, setIsVisible] = useState(false)
+  const [isMoving, setIsMoving] = useState(false)
   const [isHovering, setIsHovering] = useState(false)
+  const moveTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
   const handleMouseMove = useCallback((e: MouseEvent) => {
     requestAnimationFrame(() => {
       setPosition({ x: e.clientX, y: e.clientY })
     })
-    setIsVisible(true)
+    
+    // Show glow when moving
+    setIsMoving(true)
+    
+    // Clear existing timeout
+    if (moveTimeoutRef.current) {
+      clearTimeout(moveTimeoutRef.current)
+    }
+    
+    // Fade out glow after mouse stops moving
+    moveTimeoutRef.current = setTimeout(() => {
+      setIsMoving(false)
+    }, 150) // Fade out after 150ms of no movement
   }, [])
 
   useEffect(() => {
     const handleMouseLeave = () => {
-      setIsVisible(false)
+      setIsMoving(false)
     }
 
     const handleMouseOver = (e: MouseEvent) => {
@@ -33,6 +46,9 @@ export function CursorGlow() {
       window.removeEventListener("mousemove", handleMouseMove)
       document.body.removeEventListener("mouseleave", handleMouseLeave)
       document.removeEventListener("mouseover", handleMouseOver)
+      if (moveTimeoutRef.current) {
+        clearTimeout(moveTimeoutRef.current)
+      }
     }
   }, [handleMouseMove])
 
@@ -43,10 +59,10 @@ export function CursorGlow() {
         style={{
           left: position.x,
           top: position.y,
-          opacity: isVisible ? 1 : 0,
+          opacity: isMoving ? 1 : 0,
           width: isHovering ? "500px" : "400px",
           height: isHovering ? "500px" : "400px",
-          transition: "opacity 0.4s ease, width 0.3s ease, height 0.3s ease",
+          transition: "opacity 0.3s ease-out, width 0.3s ease, height 0.3s ease",
         }}
       />
       <div
@@ -56,8 +72,8 @@ export function CursorGlow() {
           top: position.y,
           transform: "translate(-50%, -50%)",
           background: "radial-gradient(circle, var(--primary) 0%, transparent 70%)",
-          opacity: isVisible ? 0.15 : 0,
-          transition: "opacity 0.2s ease",
+          opacity: isMoving ? 0.15 : 0,
+          transition: "opacity 0.2s ease-out",
           filter: "blur(4px)",
         }}
       />
