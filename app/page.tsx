@@ -1,7 +1,6 @@
 import { Header } from "@/components/header"
 import { HeroSection } from "@/components/hero-section"
 import { SkillsSection } from "@/components/skills-section"
-import { Timeline } from "@/components/timeline"
 import { ProjectsGrid } from "@/components/projects-grid"
 import { Footer } from "@/components/footer"
 import { CursorGlow } from "@/components/cursor-glow"
@@ -16,13 +15,12 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteStructuredData) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personStructuredData) }} />
-      <main className="relative min-h-screen overflow-hidden scanlines">
+      <main className="relative min-h-screen overflow-hidden scanlines bg-transparent">
         <CursorGlow />
-        <div className="relative z-10">
+        <div className="relative z-10 bg-transparent">
           <Header />
           <HeroSection />
           <SkillsSection />
-          <Timeline />
           <ProjectsGrid />
           <Footer />
         </div>

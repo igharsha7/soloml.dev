@@ -13,7 +13,6 @@ import Image from "next/image"
 const navItems = [
   { label: "Home", href: "/#", sectionId: null },
   { label: "Skills", href: "/#skills", sectionId: "skills" },
-  { label: "Journey", href: "/#timeline", sectionId: "timeline" },
   { label: "Projects", href: "/#projects", sectionId: "projects" },
   { label: "Connect", href: "/#connect", sectionId: "connect" },
   { label: "Ask", href: "/introduction", special: true },
@@ -140,11 +139,8 @@ export function Header() {
         setActiveIndex(projectsIndex)
       }
     } else if (pathname === "/introduction") {
-      // Highlight "Ask" button when on introduction page
-      const askIndex = navItems.findIndex(item => item.label === "Ask")
-      if (askIndex !== -1) {
-        setActiveIndex(askIndex)
-      }
+      // Don't show underline on introduction page - Ask button has its own styling
+      setActiveIndex(null)
     }
   }, [pathname])
 
@@ -231,9 +227,8 @@ export function Header() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    data-nav-item
                     className={cn(
-                      "relative px-4 py-2.5 font-mono text-xs uppercase tracking-widest transition-all duration-300 rounded-lg",
+                      "relative px-4 py-2.5 font-mono text-xs uppercase tracking-widest transition-all duration-300 rounded-lg ml-2",
                       "border border-primary/50 bg-primary/10 hover:border-primary hover:bg-primary hover:text-primary-foreground",
                       "group",
                       active && "bg-primary text-primary-foreground border-primary"

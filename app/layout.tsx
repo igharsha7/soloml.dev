@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { ScrollExtras } from "@/components/scroll-extras"
 import { CustomCursor } from "@/components/custom-cursor"
 import { PageTransition } from "@/components/page-transition"
+import { ParallaxBackground } from "@/components/parallax-background"
 import "./globals.css"
 
 // Configure fonts with proper options
@@ -107,6 +108,8 @@ export default function RootLayout({
     >
       <body className="font-sans antialiased">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={true} storageKey="theme-mode">
+          <ParallaxBackground />
+
           <CustomCursor />
           <ScrollExtras />
           <PageTransition>

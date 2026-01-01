@@ -45,23 +45,23 @@
 }
 
 .dark {
-  --background: oklch(0.06 0.015 260);
+  --background: oklch(0.08 0.012 260 / 0.92); /* Slightly lighter, more transparent */
   --foreground: oklch(0.96 0 0);
-  --card: oklch(0.1 0.015 260);
+  --card: oklch(0.1 0.015 260 / 0.5);        /* More transparent cards */
   --card-foreground: oklch(0.96 0 0);
-  --popover: oklch(0.1 0.015 260);
+  --popover: oklch(0.1 0.015 260 / 0.85);
   --popover-foreground: oklch(0.96 0 0);
   --primary: oklch(0.65 0.24 25);
   --primary-foreground: oklch(0.06 0.015 260);
-  --secondary: oklch(0.16 0.015 260);
+  --secondary: oklch(0.16 0.015 260 / 0.4);
   --secondary-foreground: oklch(0.88 0 0);
-  --muted: oklch(0.16 0.015 260);
+  --muted: oklch(0.16 0.015 260 / 0.4);
   --muted-foreground: oklch(0.58 0 0);
   --accent: oklch(0.65 0.24 25);
   --accent-foreground: oklch(0.06 0.015 260);
   --destructive: oklch(0.396 0.141 25.723);
   --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.2 0.015 260);
+  --border: oklch(0.22 0.015 260);
   --input: oklch(0.2 0.015 260);
   --ring: oklch(0.65 0.24 25);
   --chart-1: oklch(0.65 0.24 25);
@@ -78,8 +78,8 @@
   --sidebar-border: oklch(0.2 0.015 260);
   --sidebar-ring: oklch(0.65 0.24 25);
 
-  --glow-color: oklch(0.65 0.24 25 / 0.12);
-  --glow-color-strong: oklch(0.65 0.24 25 / 0.22);
+  --glow-color: oklch(0.65 0.24 25 / 0.15);
+  --glow-color-strong: oklch(0.65 0.24 25 / 0.25);
 }
 
 @theme inline {
@@ -127,8 +127,9 @@
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
+  html, body {
+    @apply text-foreground;
+    background: transparent;
   }
 }
 
@@ -163,7 +164,7 @@
     oklch(0 0 0 / 0.015) 6px
   );
   pointer-events: none;
-  z-index: 100;
+  z-index: 1;
 }
 
 /* Smoother glitch animation */
@@ -390,17 +391,17 @@
   animation-delay: 0.8s;
 }
 
-/* Glass morphism effect */
+/* Glass morphism effect - more transparent to show parallax */
 .glass {
-  background: oklch(from var(--card) l c h / 0.6);
-  backdrop-filter: blur(12px) saturate(1.5);
-  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  background: oklch(from var(--card) l c h / 0.3);
+  backdrop-filter: blur(8px) saturate(1.3);
+  -webkit-backdrop-filter: blur(8px) saturate(1.3);
 }
 
 .glass-strong {
-  background: oklch(from var(--card) l c h / 0.8);
-  backdrop-filter: blur(20px) saturate(1.8);
-  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  background: oklch(from var(--card) l c h / 0.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
 }
 
 /* Interactive hover card effect */

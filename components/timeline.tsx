@@ -51,12 +51,12 @@ export function Timeline() {
               style={{ animationDelay: `${index * 150}ms` }}
             >
               {/* Dot */}
-              <div className="flex items-center justify-center w-10 h-10 rounded-full border border-border bg-card glass absolute left-0 md:left-1/2 md:-ml-5 z-10 transition-all duration-300 group-hover:border-primary/50 group-hover:bg-primary/5">
+              <div className="flex items-center justify-center w-10 h-10 rounded-full border border-border/50 bg-card/20 backdrop-blur-sm absolute left-0 md:left-1/2 md:-ml-5 z-10 transition-all duration-300 group-hover:border-primary/50 group-hover:bg-primary/10">
                 <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
               </div>
 
               {/* Content */}
-              <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] rounded-xl border border-border bg-card/40 glass p-6 transition-all duration-400 hover:border-primary/40 hover:bg-card/60 hover-lift">
+              <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] rounded-xl border border-border/50 bg-card/20 backdrop-blur-sm p-6 transition-all duration-400 hover:border-primary/40 hover:bg-card/40 hover-lift">
                 <div className="flex items-center justify-between gap-4 mb-2">
                   <span className="font-mono text-sm font-bold text-primary">{item.year}</span>
                   <span className="px-2 py-0.5 rounded-md border border-border bg-secondary/50 font-mono text-[10px] uppercase text-muted-foreground group-hover:text-foreground transition-colors">
