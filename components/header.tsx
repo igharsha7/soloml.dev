@@ -37,8 +37,8 @@ export function Header() {
   const isActive = (item: typeof navItems[0]) => {
     // Check if on projects page
     if (item.label === "Projects" && pathname === "/projects") return true
-    // Check if on introduction page (for both Connect and Ask)
-    if ((item.label === "Connect" || item.label === "Ask") && pathname === "/introduction") return true
+    // Check if on introduction page - only highlight "Ask"
+    if (item.label === "Ask" && pathname === "/introduction") return true
     // Check scroll spy for homepage sections
     if (pathname === "/" && item.sectionId) {
       return activeSection === item.sectionId
@@ -51,23 +51,36 @@ export function Header() {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (href.startsWith("/#") && pathname === "/") {
       e.preventDefault()
-      const element = document.querySelector(href.substring(1))
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" })
+
+      // Handle Home case (href="/#") - scroll to top
+      if (href === "/#") {
+        window.scrollTo({ top: 0, behavior: "smooth" })
+        return
+      }
+
+      // Handle section navigation (e.g., "/#skills" -> "#skills")
+      const sectionId = href.substring(2) // Remove "/# " to get "skills"
+      if (sectionId) {
+        const element = document.getElementById(sectionId)
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" })
+        }
       }
     }
   }
 
-  // Scroll spy to detect which section is in view
+  // Scroll spy to detect which section is in view (homepage only)
+  // AND to detect scroll position for header glassmorphism (all pages)
   useEffect(() => {
-    if (pathname !== "/") {
-      setActiveSection(null)
-      return
-    }
-
     const handleScroll = () => {
+      // Always update isScrolled for header glassmorphism effect
       setIsScrolled(window.scrollY > 20)
-      
+
+      // Section spy only works on homepage
+      if (pathname !== "/") {
+        return
+      }
+
       const sections = navItems
         .filter(item => item.sectionId)
         .map(item => ({
@@ -77,12 +90,11 @@ export function Header() {
         .filter(s => s.element !== null)
 
       const scrollY = window.scrollY
-      const windowHeight = window.innerHeight
       const offset = 200 // Offset for header
 
       // Find the current section
       let currentSection: string | null = null
-      
+
       // Check if we're at the top (show Home as active)
       if (scrollY < 100) {
         currentSection = null
@@ -92,8 +104,7 @@ export function Header() {
           if (section.element) {
             const rect = section.element.getBoundingClientRect()
             const elementTop = rect.top + scrollY
-            const elementBottom = elementTop + rect.height
-            
+
             // Section is active if its top is above the offset point
             if (scrollY + offset >= elementTop - 100) {
               currentSection = section.id
@@ -103,7 +114,7 @@ export function Header() {
       }
 
       setActiveSection(currentSection)
-      
+
       // Update active index for underline animation
       if (currentSection === null) {
         setActiveIndex(0) // Home
@@ -117,10 +128,10 @@ export function Header() {
 
     window.addEventListener("scroll", handleScroll, { passive: true })
     handleScroll() // Initial check
-    
+
     return () => window.removeEventListener("scroll", handleScroll)
   }, [pathname])
-  
+
   // Update underline position when active index changes
   useEffect(() => {
     if (pathname === "/projects") {
@@ -129,49 +140,55 @@ export function Header() {
         setActiveIndex(projectsIndex)
       }
     } else if (pathname === "/introduction") {
-      const connectIndex = navItems.findIndex(item => item.label === "Connect")
-      if (connectIndex !== -1) {
-        setActiveIndex(connectIndex)
+      // Highlight "Ask" button when on introduction page
+      const askIndex = navItems.findIndex(item => item.label === "Ask")
+      if (askIndex !== -1) {
+        setActiveIndex(askIndex)
       }
     }
   }, [pathname])
-  
+
   // Calculate underline position based on active index
   useEffect(() => {
     if (activeIndex === null) return
-    
+
     const updateUnderline = () => {
       const navElement = document.querySelector('[data-nav-container]') as HTMLElement
       if (!navElement) return
-      
+
       const navItems = navElement.querySelectorAll('[data-nav-item]')
       if (activeIndex < navItems.length) {
         const activeItem = navItems[activeIndex] as HTMLElement
         const navRect = navElement.getBoundingClientRect()
         const itemRect = activeItem.getBoundingClientRect()
-        
+
         const left = itemRect.left - navRect.left
         const width = itemRect.width
-        
+
         setUnderlineStyle({
           left: `${left}px`,
           width: `${width}px`,
         })
       }
     }
-    
+
     // Update on mount and when active index changes
     updateUnderline()
     window.addEventListener('resize', updateUnderline)
-    
+
     return () => window.removeEventListener('resize', updateUnderline)
   }, [activeIndex])
+
+  // Determine if header should have glassmorphism effect
+  // - On homepage: only when scrolled
+  // - On other pages: always show glassmorphism
+  const showGlassmorphism = pathname !== "/" || isScrolled
 
   return (
     <header
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-        isScrolled ? "border-b border-border/50 bg-background/60 backdrop-blur-xl shadow-sm" : "bg-transparent",
+        showGlassmorphism ? "border-b border-border/50 bg-background/60 backdrop-blur-xl shadow-sm" : "bg-transparent",
       )}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-4">
@@ -204,11 +221,11 @@ export function Header() {
                 }}
               />
             )}
-            
+
             {navItems.map((item, index) => {
               const active = isActive(item)
               const isSpecial = "special" in item && item.special
-              
+
               if (isSpecial) {
                 return (
                   <Link
@@ -226,7 +243,7 @@ export function Header() {
                   >
                     {/* Pulsing dot indicator */}
                     <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-primary animate-pulse opacity-75" />
-                    
+
                     <span className="relative z-10 flex items-center gap-2">
                       <span>{item.label}</span>
                       <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">→</span>
@@ -234,7 +251,7 @@ export function Header() {
                   </Link>
                 )
               }
-              
+
               return (
                 <Link
                   key={item.label}
@@ -354,7 +371,7 @@ export function Header() {
             {navItems.map((item, index) => {
               const active = isActive(item)
               const isSpecial = "special" in item && item.special
-              
+
               if (isSpecial) {
                 return (
                   <Link
@@ -375,7 +392,7 @@ export function Header() {
                   </Link>
                 )
               }
-              
+
               return (
                 <Link
                   key={item.label}

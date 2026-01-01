@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/components/theme-provider"
 import { ScrollExtras } from "@/components/scroll-extras"
 import { CustomCursor } from "@/components/custom-cursor"
+import { PageTransition } from "@/components/page-transition"
 import "./globals.css"
 
 // Configure fonts with proper options
@@ -108,7 +109,9 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={true} storageKey="theme-mode">
           <CustomCursor />
           <ScrollExtras />
-          {children}
+          <PageTransition>
+            {children}
+          </PageTransition>
         </ThemeProvider>
         <Analytics />
       </body>
