@@ -8,14 +8,14 @@ export function ParallaxBackground() {
     const smoothOptions = { damping: 25, stiffness: 70, mass: 0.8 }
 
     // 3 distinct speeds for true parallax depth
-    // Extended range to cover full page scroll (typically 3000-5000px)
-    // Back layer: slowest (0.1x scroll speed)
-    // Middle layer: medium (0.3x scroll speed)  
-    // Front layer: fastest (0.6x scroll speed)
+    // All layers start moving immediately but at different speeds
+    // Back layer: slowest - creates sense of distance
+    // Middle layer: medium speed
+    // Front layer: faster - feels closer
     
-    const backY = useTransform(scrollY, [0, 5000], [0, 500])
-    const middleY = useTransform(scrollY, [0, 5000], [0, 1500])
-    const frontY = useTransform(scrollY, [0, 5000], [0, 3000])
+    const backY = useTransform(scrollY, [0, 5000], [0, -250])
+    const middleY = useTransform(scrollY, [0, 5000], [0, -500])
+    const frontY = useTransform(scrollY, [0, 5000], [0, -800])
 
     const springBack = useSpring(backY, smoothOptions)
     const springMiddle = useSpring(middleY, smoothOptions)
