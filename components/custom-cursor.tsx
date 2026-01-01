@@ -55,86 +55,96 @@ export function CustomCursor() {
     }
   }, [handleMouseMove, handleMouseDown, handleMouseUp])
 
+  const cursorWidth = isHovering ? 20 : 16
+  const cursorHeight = cursorWidth * 1.4
+  const scale = isClicking ? 0.9 : 1
+
   return (
     <>
-      {/* Main cursor */}
+      {/* Pixel Arrow Cursor */}
       <div
-        className="custom-cursor hidden lg:block pointer-events-none fixed z-[10000]"
+        className="hidden lg:block pointer-events-none fixed z-[10000]"
         style={{
           left: position.x,
           top: position.y,
-          transform: "translate(-50%, -50%)",
           opacity: isVisible ? 1 : 0,
           transition: "opacity 0.15s ease, transform 0.1s ease",
+          transform: `scale(${scale})`,
         }}
       >
-        {/* Outer ring - expands on hover */}
-        <div
-          className="absolute inset-0 rounded-full border-2"
+        <svg
+          width={cursorWidth}
+          height={cursorHeight}
+          viewBox="0 0 15 21"
+          xmlns="http://www.w3.org/2000/svg"
           style={{
-            width: isHovering ? "48px" : "32px",
-            height: isHovering ? "48px" : "32px",
-            transform: "translate(-50%, -50%)",
-            left: "50%",
-            top: "50%",
-            transition: "width 0.3s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease",
-            borderColor: isHovering ? "var(--primary)" : "var(--primary) / 0.3",
-            backgroundColor: "var(--background) / 0.1",
-            backdropFilter: "blur(4px)",
-            WebkitBackdropFilter: "blur(4px)",
-          }}
-        />
-        
-        {/* Main ">" cursor - always visible in center */}
-        <div
-          className="absolute font-mono text-primary font-bold pointer-events-none"
-          style={{
-            left: "50%",
-            top: "50%",
-            transform: "translate(-50%, -50%)",
-            fontSize: isClicking ? "14px" : isHovering ? "16px" : "14px",
-            transition: "font-size 0.2s ease, transform 0.2s ease",
-            textShadow: "0 0 8px var(--primary), 0 0 16px var(--primary) / 0.5, 0 0 24px var(--background) / 0.8",
-            filter: "drop-shadow(0 0 2px var(--background))",
+            shapeRendering: "crispEdges",
+            filter: isHovering
+              ? "drop-shadow(0 0 4px rgba(220, 38, 38, 0.6))"
+              : "drop-shadow(0 1px 2px rgba(0,0,0,0.3))",
+            transition: "filter 0.2s ease, width 0.2s ease, height 0.2s ease",
           }}
         >
-          {">"}
-        </div>
+          {/* Black outline */}
+          <path fill="#000000" d="
+            M0,0 h1 v21 h-1 z 
+            M1,1 h1 v1 h-1 z 
+            M2,2 h1 v1 h-1 z 
+            M3,3 h1 v1 h-1 z 
+            M4,4 h1 v1 h-1 z 
+            M5,5 h1 v1 h-1 z 
+            M6,6 h1 v1 h-1 z 
+            M7,7 h1 v1 h-1 z 
+            M8,8 h1 v1 h-1 z 
+            M9,9 h1 v1 h-1 z 
+            M10,10 h1 v1 h-1 z 
+            M11,11 h1 v1 h-1 z 
+            M12,12 h1 v1 h-1 z 
+            M13,13 h1 v1 h-1 z 
+            M14,14 h1 v1 h-1 z 
+            M1,19 h1 v1 h-1 z 
+            M2,18 h1 v1 h-1 z 
+            M3,17 h1 v1 h-1 z 
+            M4,16 h1 v1 h-1 z 
+            M5,15 h1 v1 h-1 z 
+            M6,14 h9 v1 h-9 z"
+          />
 
-        {/* Terminal-style accent at top edge of circle on hover */}
-        {isHovering && (
-          <div
-            className="absolute font-mono text-primary text-xs pointer-events-none"
-            style={{
-              left: "50%",
-              top: "0%",
-              transform: "translate(-50%, -50%)",
-              opacity: 1,
-              animation: "blink 1s step-end infinite",
-              whiteSpace: "nowrap",
-              textShadow: "0 0 4px var(--primary), 0 0 8px var(--background) / 0.8",
-            }}
-          >
-            {">"}
-          </div>
-        )}
+          {/* Red inner outline */}
+          <path fill="#dc2626" d="
+            M1,2 h1 v17 h-1 z 
+            M2,3 h1 v1 h-1 z 
+            M3,4 h1 v1 h-1 z 
+            M4,5 h1 v1 h-1 z 
+            M5,6 h1 v1 h-1 z 
+            M6,7 h1 v1 h-1 z 
+            M7,8 h1 v1 h-1 z 
+            M8,9 h1 v1 h-1 z 
+            M9,10 h1 v1 h-1 z 
+            M10,11 h1 v1 h-1 z 
+            M11,12 h1 v1 h-1 z 
+            M12,13 h1 v1 h-1 z 
+            M2,17 h1 v1 h-1 z 
+            M3,16 h1 v1 h-1 z 
+            M4,15 h1 v1 h-1 z 
+            M5,14 h1 v1 h-1 z 
+            M6,13 h7 v1 h-7 z"
+          />
+
+          {/* White fill */}
+          <path fill="#FFFFFF" d="
+            M2,4 h1 v13 h-1 z 
+            M3,5 h1 v11 h-1 z 
+            M4,6 h1 v9 h-1 z 
+            M5,7 h1 v7 h-1 z 
+            M6,8 h1 v5 h-1 z 
+            M7,9 h1 v4 h-1 z 
+            M8,10 h1 v3 h-1 z 
+            M9,11 h1 v2 h-1 z 
+            M10,12 h1 v1 h-1 z"
+          />
+        </svg>
       </div>
-
-      {/* Cursor trail effect - optional smooth trail */}
-      <div
-        className="custom-cursor-trail hidden lg:block pointer-events-none fixed z-[9999] rounded-full"
-        style={{
-          left: position.x,
-          top: position.y,
-          transform: "translate(-50%, -50%)",
-          width: "12px",
-          height: "12px",
-          background: "radial-gradient(circle, var(--primary) 0%, transparent 70%)",
-          opacity: isVisible ? (isHovering ? 0.3 : 0.15) : 0,
-          transition: "opacity 0.3s ease, transform 0.1s ease",
-          filter: "blur(2px)",
-        }}
-      />
     </>
   )
 }

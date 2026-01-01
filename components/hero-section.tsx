@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { useEffect, useState } from "react"
+import { motion, useScroll, useTransform } from "framer-motion"
 
 const roles = [
   "building AI systems",
@@ -15,6 +16,19 @@ export function HeroSection() {
   const [currentRole, setCurrentRole] = useState(0)
   const [displayText, setDisplayText] = useState("")
   const [isDeleting, setIsDeleting] = useState(false)
+
+  // Parallax scroll effect - use window scroll for reliable detection
+  const { scrollY } = useScroll()
+
+  // Transform scroll position to parallax values
+  // Increased values for more pronounced depth effect
+  const y1 = useTransform(scrollY, [0, 300], [0, 300])   // Background - moves a lot
+  const y2 = useTransform(scrollY, [0, 300], [0, 200])   // Terminal card
+  const y3 = useTransform(scrollY, [0, 300], [0, 80])    // Content - stays more stable
+  const y4 = useTransform(scrollY, [0, 300], [0, 180])   // Floating badge 1
+  const y5 = useTransform(scrollY, [0, 300], [0, 250])   // Floating badge 2 - fastest
+  const bgScale = useTransform(scrollY, [0, 300], [1, 1.5])
+  const opacity = useTransform(scrollY, [0, 200], [1, 0])
 
   useEffect(() => {
     const targetText = roles[currentRole]
@@ -41,11 +55,23 @@ export function HeroSection() {
   }, [displayText, isDeleting, currentRole])
 
   return (
-    <section className="relative px-4 sm:px-6 pt-28 sm:pt-36 pb-16 sm:pb-24">
+    <section className="relative px-4 sm:px-6 pt-28 sm:pt-36 pb-16 sm:pb-24 overflow-hidden">
+      {/* Parallax background glow */}
+      <motion.div
+        style={{ y: y1, opacity }}
+        className="absolute inset-0 -z-20"
+      >
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-accent/10 rounded-full blur-3xl" />
+      </motion.div>
+
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20 lg:items-center lg:min-h-[70vh]">
           {/* Left column - Text */}
-          <div className="space-y-8 sm:space-y-10">
+          <motion.div
+            style={{ y: y3 }}
+            className="space-y-8 sm:space-y-10"
+          >
             <div className="space-y-3 animate-fade-in-up">
               <p className="font-mono text-xs uppercase tracking-[0.25em] sm:tracking-[0.35em] text-primary">
                 soloML — AI • Cloud • Web3 • Full Stack
@@ -89,10 +115,13 @@ export function HeroSection() {
                 </span>
               </Link>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right column - ASCII Art / Visual */}
-          <div className="relative animate-scale-in stagger-4">
+          <motion.div
+            style={{ y: y2 }}
+            className="relative animate-scale-in stagger-4"
+          >
             <div className="relative rounded-xl border border-border bg-card/60 glass p-5 sm:p-8 hover-lift">
               {/* Terminal header dots */}
               <div className="absolute top-4 left-4 flex items-center gap-2">
@@ -142,28 +171,38 @@ export function HeroSection() {
               </pre>
             </div>
 
-            <div className="absolute -right-2 sm:-right-6 -top-2 sm:-top-6 rounded-lg border border-primary/40 bg-primary/15 glass px-3 sm:px-4 py-1.5 font-mono text-[11px] sm:text-xs text-primary animate-float">
+            {/* Floating badges with parallax */}
+            <motion.div
+              style={{ y: y4 }}
+              className="absolute -right-2 sm:-right-6 -top-2 sm:-top-6 rounded-lg border border-primary/40 bg-primary/15 glass px-3 sm:px-4 py-1.5 font-mono text-[11px] sm:text-xs text-primary animate-float"
+            >
               <span className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
                 v0.1.0
               </span>
-            </div>
-            <div
+            </motion.div>
+            <motion.div
+              style={{ y: y5 }}
               className="absolute -bottom-8 sm:-bottom-12 -left-2 sm:-left-6 rounded-lg border border-border bg-card glass px-3 sm:px-4 py-1.5 font-mono text-[11px] sm:text-xs text-muted-foreground animate-float"
-              style={{ animationDelay: "1s" }}
             >
               Dec. 2025
-            </div>
+            </motion.div>
 
-            <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] rounded-full bg-primary/5 blur-3xl" />
-          </div>
+            <motion.div
+              style={{ y: y1, scale: bgScale }}
+              className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] rounded-full bg-primary/5 blur-3xl"
+            />
+          </motion.div>
         </div>
       </div>
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 animate-fade-in stagger-6">
+      <motion.div
+        style={{ opacity }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 animate-fade-in stagger-6"
+      >
         <span className="font-mono text-xs text-muted-foreground">scroll</span>
         <div className="w-px h-12 bg-gradient-to-b from-primary/50 to-transparent animate-pulse" />
-      </div>
+      </motion.div>
     </section>
   )
 }

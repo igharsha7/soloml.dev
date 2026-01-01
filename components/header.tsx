@@ -255,13 +255,9 @@ export function Header() {
               return (
                 <Link
                   key={item.label}
-                  href={item.href === "/#connect" ? "/introduction" : item.href}
+                  href={item.href}
                   data-nav-item
                   onClick={(e) => {
-                    if (item.href === "/#connect") {
-                      // Navigate to introduction page
-                      return
-                    }
                     handleNavClick(e, item.href)
                   }}
                   className={cn(
@@ -396,7 +392,7 @@ export function Header() {
               return (
                 <Link
                   key={item.label}
-                  href={item.href === "/#connect" ? "/introduction" : item.href}
+                  href={item.href}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={cn(
                     "flex items-center gap-3 rounded-lg px-4 py-3.5 font-mono text-sm uppercase tracking-widest transition-all duration-200 active:bg-secondary hover:text-foreground hover:bg-secondary/50",
