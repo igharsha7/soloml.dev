@@ -2,6 +2,102 @@
 
 A modern portfolio website built with Next.js, featuring custom cursor interactions, scroll-based animations, and a dynamic navigation system with scroll spy functionality.
 
+## Recent Changes (January 2026)
+
+### Summary of Modifications
+
+This section documents changes made during the January 2026 development session for context continuity.
+
+#### 1. Removed Parallax Background System
+- **Removed:** Multi-layer parallax background with GSAP/Framer Motion animations
+- **Reason:** Parallax effect was causing stuttery scroll and wasn't visually effective
+- **Change:** `components/parallax-background.tsx` is no longer used in layout
+- **Result:** Clean, solid dark background matching original design
+
+#### 2. Restored Original Background Styling
+- **File:** `app/globals.css`
+- **Changes:**
+  - Restored solid `--background` color (removed transparency)
+  - Restored solid `--card` color (removed transparency)
+  - Body now uses `@apply bg-background text-foreground` (solid background)
+  - Added `scroll-behavior: smooth` for native smooth scrolling
+
+#### 3. Removed Content Parallax from Skills & Projects
+- **Files:** `components/skills-section.tsx`, `components/projects-grid.tsx`
+- **Changes:**
+  - Removed Framer Motion `useScroll` and `useTransform` hooks
+  - Removed parallax transforms from headers, cards, and buttons
+  - Changed `motion.div`/`motion.article` back to regular HTML elements
+  - Cleaner, non-stuttery scroll experience
+
+#### 4. Updated Cursor Glow to Reactive Ether Effect
+- **File:** `components/cursor-glow.tsx`
+- **Change:** Glow now only appears when mouse is actively moving
+- **Behavior:** Fades in on movement, fades out after 150ms of no movement
+- **Result:** "Reactive ether" effect instead of always-on glow
+
+#### 5. New Pixel-Art Custom Cursor
+- **File:** `components/custom-cursor.tsx`
+- **Change:** Complete rewrite with new pixel-perfect arrow design
+- **Design:** Black outer outline → Red inner outline → White fill
+- **Features:**
+  - Uses `<rect>` elements for crisp pixel art (viewBox 30x42)
+  - Hover indicator: small pulsing red dot appears beside cursor
+  - Click animation with scale transform
+  - `imageRendering: pixelated` for sharp edges
+
+#### 6. Removed Timeline Component
+- **Deleted:** `components/timeline.tsx`
+- **File:** `components/header.tsx` - Removed "Journey" navigation item
+- **Reason:** Component not needed for current site design
+
+#### 7. Fixed Navigation Underline
+- **File:** `components/header.tsx`
+- **Issue:** After Timeline removal, underline was appearing under wrong item
+- **Fix:** Updated navigation items array and underline calculation
+
+#### 8. Fixed "View All Projects" Loading Screen
+- **File:** `components/projects-grid.tsx`
+- **Change:** Changed `<a href="/projects">` to `<Link href="/projects">`
+- **Result:** Client-side navigation now triggers `loading.tsx` skeleton UI
+
+#### 9. Layout Cleanup
+- **File:** `app/layout.tsx`
+- **Changes:**
+  - Removed `ParallaxBackground` component
+  - Added `CursorGlow` component for reactive mouse glow
+  - Kept `CustomCursor`, `ScrollExtras`, `PageTransition`
+
+### Current Architecture
+
+```
+Layout renders:
+├── ThemeProvider
+│   ├── CursorGlow (reactive mouse glow - only on movement)
+│   ├── CustomCursor (pixel-art arrow cursor)
+│   ├── ScrollExtras (scroll-to-top button with progress)
+│   └── PageTransition
+│       └── {children}
+```
+
+### Files Modified
+- `app/layout.tsx` - Removed ParallaxBackground, added CursorGlow
+- `app/globals.css` - Restored solid colors, added smooth scroll
+- `components/cursor-glow.tsx` - Reactive movement-based glow
+- `components/custom-cursor.tsx` - New pixel-art cursor design
+- `components/skills-section.tsx` - Removed parallax
+- `components/projects-grid.tsx` - Removed parallax, fixed Link
+- `components/header.tsx` - Removed Journey nav item
+
+### Files Deleted
+- `components/timeline.tsx`
+
+### Files No Longer Used (but not deleted)
+- `components/parallax-background.tsx`
+- `components/dot-grid.tsx`
+
+---
+
 ## Tech Stack
 
 ### Core Framework

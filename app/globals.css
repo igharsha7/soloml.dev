@@ -127,9 +127,11 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   html {
     scroll-behavior: smooth;
   }
+
   body {
     @apply bg-background text-foreground;
   }
@@ -158,35 +160,39 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 3px,
-    oklch(0 0 0 / 0.015) 3px,
-    oklch(0 0 0 / 0.015) 6px
-  );
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 3px,
+      oklch(0 0 0 / 0.015) 3px,
+      oklch(0 0 0 / 0.015) 6px);
   pointer-events: none;
   z-index: 1;
 }
 
 /* Smoother glitch animation */
 @keyframes glitch {
+
   0%,
   100% {
     transform: translate(0);
   }
+
   10% {
     transform: translate(-1px, 1px);
   }
+
   30% {
     transform: translate(1px, -1px);
   }
+
   50% {
     transform: translate(-1px, -1px);
   }
+
   70% {
     transform: translate(1px, 1px);
   }
+
   90% {
     transform: translate(0.5px, -0.5px);
   }
@@ -198,10 +204,12 @@
 
 /* Typing cursor */
 @keyframes blink {
+
   0%,
   50% {
     opacity: 1;
   }
+
   51%,
   100% {
     opacity: 0;
@@ -224,6 +232,7 @@
     opacity: 0;
     transform: translateY(24px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -235,6 +244,7 @@
     opacity: 0;
     transform: translateY(-24px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -245,6 +255,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -255,6 +266,7 @@
     opacity: 0;
     transform: scale(0.95);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -266,6 +278,7 @@
     opacity: 0;
     transform: translateX(-24px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -277,6 +290,7 @@
     opacity: 0;
     transform: translateX(24px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -284,21 +298,25 @@
 }
 
 @keyframes float {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-8px);
   }
 }
 
 @keyframes pulse-glow {
+
   0%,
   100% {
     box-shadow: 0 0 0 0 var(--glow-color);
     opacity: 1;
   }
+
   50% {
     box-shadow: 0 0 20px 4px var(--glow-color);
     opacity: 0.8;
@@ -309,16 +327,54 @@
   0% {
     background-position: -200% 0;
   }
+
   100% {
     background-position: 200% 0;
   }
 }
 
+/* Infinite marquee animations for tech carousel */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 25s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 25s linear infinite;
+}
+
+/* Pause marquee on hover - requires parent to have group class */
+.carousel-container:hover .animate-marquee-left,
+.carousel-container:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
 @keyframes gradient-shift {
+
   0%,
   100% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
@@ -371,24 +427,31 @@
 .stagger-1 {
   animation-delay: 0.1s;
 }
+
 .stagger-2 {
   animation-delay: 0.2s;
 }
+
 .stagger-3 {
   animation-delay: 0.3s;
 }
+
 .stagger-4 {
   animation-delay: 0.4s;
 }
+
 .stagger-5 {
   animation-delay: 0.5s;
 }
+
 .stagger-6 {
   animation-delay: 0.6s;
 }
+
 .stagger-7 {
   animation-delay: 0.7s;
 }
+
 .stagger-8 {
   animation-delay: 0.8s;
 }
@@ -518,13 +581,14 @@
 
 /* Ensure cursor is visible on all backgrounds */
 .custom-cursor * {
-  text-shadow: 
+  text-shadow:
     0 0 4px var(--background),
     0 0 8px var(--primary),
     0 0 12px var(--background);
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .custom-cursor,
   .custom-cursor-trail {
     display: none !important;

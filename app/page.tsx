@@ -1,6 +1,6 @@
 import { Header } from "@/components/header"
 import { HeroSection } from "@/components/hero-section"
-import { SkillsSection } from "@/components/skills-section"
+import { TechCarouselSection } from "@/components/tech-carousel"
 import { ProjectsGrid } from "@/components/projects-grid"
 import { Footer } from "@/components/footer"
 import { CursorGlow } from "@/components/cursor-glow"
@@ -20,7 +20,7 @@ export default function Home() {
         <div className="relative z-10 bg-transparent">
           <Header />
           <HeroSection />
-          <SkillsSection />
+          <TechCarouselSection />
           <ProjectsGrid />
           <Footer />
         </div>

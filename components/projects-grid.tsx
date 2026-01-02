@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { Github, Star, GitFork, ExternalLink, Sparkles } from "lucide-react"
 
@@ -270,13 +271,13 @@ export function ProjectsGrid() {
         </div>
 
         <div className="mt-16 flex justify-center">
-          <a
+          <Link
             href="/projects"
             className="group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-xl border border-border bg-card/50 glass px-8 py-4 font-mono text-sm text-muted-foreground transition-all duration-300 hover:border-primary/50 hover:text-primary hover:bg-primary/5 active:scale-[0.98]"
           >
             <span className="relative z-10">view all projects</span>
             <span className="relative z-10 transition-transform duration-300 group-hover:translate-x-1">→</span>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

@@ -55,8 +55,8 @@ export function CustomCursor() {
     }
   }, [handleMouseMove, handleMouseDown, handleMouseUp])
 
-  const cursorWidth = isHovering ? 20 : 16
-  const cursorHeight = cursorWidth * 1.4
+  // Pixel arrow cursor - each "pixel" is 2x2 actual pixels
+  const cursorSize = isHovering ? 28 : 24
   const scale = isClicking ? 0.9 : 1
 
   return (
@@ -73,77 +73,180 @@ export function CustomCursor() {
         }}
       >
         <svg
-          width={cursorWidth}
-          height={cursorHeight}
-          viewBox="0 0 15 21"
-          xmlns="http://www.w3.org/2000/svg"
+          width={cursorSize}
+          height={cursorSize * 1.4}
+          viewBox="0 0 30 42"
           style={{
-            shapeRendering: "crispEdges",
-            filter: isHovering
-              ? "drop-shadow(0 0 4px rgba(220, 38, 38, 0.6))"
+            filter: isHovering 
+              ? "drop-shadow(0 0 4px rgba(220, 38, 38, 0.6))" 
               : "drop-shadow(0 1px 2px rgba(0,0,0,0.3))",
             transition: "filter 0.2s ease, width 0.2s ease, height 0.2s ease",
+            imageRendering: "pixelated",
           }}
         >
-          {/* Black outline */}
-          <path fill="#000000" d="
-            M0,0 h1 v21 h-1 z 
-            M1,1 h1 v1 h-1 z 
-            M2,2 h1 v1 h-1 z 
-            M3,3 h1 v1 h-1 z 
-            M4,4 h1 v1 h-1 z 
-            M5,5 h1 v1 h-1 z 
-            M6,6 h1 v1 h-1 z 
-            M7,7 h1 v1 h-1 z 
-            M8,8 h1 v1 h-1 z 
-            M9,9 h1 v1 h-1 z 
-            M10,10 h1 v1 h-1 z 
-            M11,11 h1 v1 h-1 z 
-            M12,12 h1 v1 h-1 z 
-            M13,13 h1 v1 h-1 z 
-            M14,14 h1 v1 h-1 z 
-            M1,19 h1 v1 h-1 z 
-            M2,18 h1 v1 h-1 z 
-            M3,17 h1 v1 h-1 z 
-            M4,16 h1 v1 h-1 z 
-            M5,15 h1 v1 h-1 z 
-            M6,14 h9 v1 h-9 z"
-          />
-
+          {/* Black outer outline */}
+          <rect x="0" y="0" width="2" height="2" fill="black" />
+          <rect x="0" y="2" width="2" height="2" fill="black" />
+          <rect x="0" y="4" width="2" height="2" fill="black" />
+          <rect x="0" y="6" width="2" height="2" fill="black" />
+          <rect x="0" y="8" width="2" height="2" fill="black" />
+          <rect x="0" y="10" width="2" height="2" fill="black" />
+          <rect x="0" y="12" width="2" height="2" fill="black" />
+          <rect x="0" y="14" width="2" height="2" fill="black" />
+          <rect x="0" y="16" width="2" height="2" fill="black" />
+          <rect x="0" y="18" width="2" height="2" fill="black" />
+          <rect x="0" y="20" width="2" height="2" fill="black" />
+          <rect x="0" y="22" width="2" height="2" fill="black" />
+          <rect x="0" y="24" width="2" height="2" fill="black" />
+          <rect x="0" y="26" width="2" height="2" fill="black" />
+          <rect x="0" y="28" width="2" height="2" fill="black" />
+          <rect x="0" y="30" width="2" height="2" fill="black" />
+          <rect x="0" y="32" width="2" height="2" fill="black" />
+          <rect x="0" y="34" width="2" height="2" fill="black" />
+          <rect x="0" y="36" width="2" height="2" fill="black" />
+          <rect x="0" y="38" width="2" height="2" fill="black" />
+          <rect x="0" y="40" width="2" height="2" fill="black" />
+          <rect x="2" y="2" width="2" height="2" fill="black" />
+          <rect x="2" y="38" width="2" height="2" fill="black" />
+          <rect x="4" y="4" width="2" height="2" fill="black" />
+          <rect x="4" y="36" width="2" height="2" fill="black" />
+          <rect x="6" y="6" width="2" height="2" fill="black" />
+          <rect x="6" y="34" width="2" height="2" fill="black" />
+          <rect x="8" y="8" width="2" height="2" fill="black" />
+          <rect x="8" y="32" width="2" height="2" fill="black" />
+          <rect x="10" y="10" width="2" height="2" fill="black" />
+          <rect x="10" y="30" width="2" height="2" fill="black" />
+          <rect x="12" y="12" width="2" height="2" fill="black" />
+          <rect x="12" y="28" width="2" height="2" fill="black" />
+          <rect x="14" y="14" width="2" height="2" fill="black" />
+          <rect x="14" y="28" width="2" height="2" fill="black" />
+          <rect x="16" y="16" width="2" height="2" fill="black" />
+          <rect x="16" y="28" width="2" height="2" fill="black" />
+          <rect x="18" y="18" width="2" height="2" fill="black" />
+          <rect x="18" y="28" width="2" height="2" fill="black" />
+          <rect x="20" y="20" width="2" height="2" fill="black" />
+          <rect x="20" y="28" width="2" height="2" fill="black" />
+          <rect x="22" y="22" width="2" height="2" fill="black" />
+          <rect x="22" y="28" width="2" height="2" fill="black" />
+          <rect x="24" y="24" width="2" height="2" fill="black" />
+          <rect x="24" y="28" width="2" height="2" fill="black" />
+          <rect x="26" y="26" width="2" height="2" fill="black" />
+          <rect x="26" y="28" width="2" height="2" fill="black" />
+          <rect x="28" y="28" width="2" height="2" fill="black" />
+          
           {/* Red inner outline */}
-          <path fill="#dc2626" d="
-            M1,2 h1 v17 h-1 z 
-            M2,3 h1 v1 h-1 z 
-            M3,4 h1 v1 h-1 z 
-            M4,5 h1 v1 h-1 z 
-            M5,6 h1 v1 h-1 z 
-            M6,7 h1 v1 h-1 z 
-            M7,8 h1 v1 h-1 z 
-            M8,9 h1 v1 h-1 z 
-            M9,10 h1 v1 h-1 z 
-            M10,11 h1 v1 h-1 z 
-            M11,12 h1 v1 h-1 z 
-            M12,13 h1 v1 h-1 z 
-            M2,17 h1 v1 h-1 z 
-            M3,16 h1 v1 h-1 z 
-            M4,15 h1 v1 h-1 z 
-            M5,14 h1 v1 h-1 z 
-            M6,13 h7 v1 h-7 z"
-          />
-
+          <rect x="2" y="4" width="2" height="2" fill="#dc2626" />
+          <rect x="2" y="6" width="2" height="2" fill="#dc2626" />
+          <rect x="2" y="8" width="2" height="2" fill="#dc2626" />
+          <rect x="2" y="10" width="2" height="2" fill="#dc2626" />
+          <rect x="2" y="12" width="2" height="2" fill="#dc2626" />
+          <rect x="2" y="14" width="2" height="2" fill="#dc2626" />
+          <rect x="2" y="16" width="2" height="2" fill="#dc2626" />
+          <rect x="2" y="18" width="2" height="2" fill="#dc2626" />
+          <rect x="2" y="20" width="2" height="2" fill="#dc2626" />
+          <rect x="2" y="22" width="2" height="2" fill="#dc2626" />
+          <rect x="2" y="24" width="2" height="2" fill="#dc2626" />
+          <rect x="2" y="26" width="2" height="2" fill="#dc2626" />
+          <rect x="2" y="28" width="2" height="2" fill="#dc2626" />
+          <rect x="2" y="30" width="2" height="2" fill="#dc2626" />
+          <rect x="2" y="32" width="2" height="2" fill="#dc2626" />
+          <rect x="2" y="34" width="2" height="2" fill="#dc2626" />
+          <rect x="2" y="36" width="2" height="2" fill="#dc2626" />
+          <rect x="4" y="6" width="2" height="2" fill="#dc2626" />
+          <rect x="4" y="34" width="2" height="2" fill="#dc2626" />
+          <rect x="6" y="8" width="2" height="2" fill="#dc2626" />
+          <rect x="6" y="32" width="2" height="2" fill="#dc2626" />
+          <rect x="8" y="10" width="2" height="2" fill="#dc2626" />
+          <rect x="8" y="30" width="2" height="2" fill="#dc2626" />
+          <rect x="10" y="12" width="2" height="2" fill="#dc2626" />
+          <rect x="10" y="28" width="2" height="2" fill="#dc2626" />
+          <rect x="12" y="14" width="2" height="2" fill="#dc2626" />
+          <rect x="12" y="26" width="2" height="2" fill="#dc2626" />
+          <rect x="14" y="16" width="2" height="2" fill="#dc2626" />
+          <rect x="14" y="26" width="2" height="2" fill="#dc2626" />
+          <rect x="16" y="18" width="2" height="2" fill="#dc2626" />
+          <rect x="16" y="26" width="2" height="2" fill="#dc2626" />
+          <rect x="18" y="20" width="2" height="2" fill="#dc2626" />
+          <rect x="18" y="26" width="2" height="2" fill="#dc2626" />
+          <rect x="20" y="22" width="2" height="2" fill="#dc2626" />
+          <rect x="20" y="26" width="2" height="2" fill="#dc2626" />
+          <rect x="22" y="24" width="2" height="2" fill="#dc2626" />
+          <rect x="22" y="26" width="2" height="2" fill="#dc2626" />
+          <rect x="24" y="26" width="2" height="2" fill="#dc2626" />
+          
           {/* White fill */}
-          <path fill="#FFFFFF" d="
-            M2,4 h1 v13 h-1 z 
-            M3,5 h1 v11 h-1 z 
-            M4,6 h1 v9 h-1 z 
-            M5,7 h1 v7 h-1 z 
-            M6,8 h1 v5 h-1 z 
-            M7,9 h1 v4 h-1 z 
-            M8,10 h1 v3 h-1 z 
-            M9,11 h1 v2 h-1 z 
-            M10,12 h1 v1 h-1 z"
-          />
+          <rect x="4" y="8" width="2" height="2" fill="white" />
+          <rect x="4" y="10" width="2" height="2" fill="white" />
+          <rect x="4" y="12" width="2" height="2" fill="white" />
+          <rect x="4" y="14" width="2" height="2" fill="white" />
+          <rect x="4" y="16" width="2" height="2" fill="white" />
+          <rect x="4" y="18" width="2" height="2" fill="white" />
+          <rect x="4" y="20" width="2" height="2" fill="white" />
+          <rect x="4" y="22" width="2" height="2" fill="white" />
+          <rect x="4" y="24" width="2" height="2" fill="white" />
+          <rect x="4" y="26" width="2" height="2" fill="white" />
+          <rect x="4" y="28" width="2" height="2" fill="white" />
+          <rect x="4" y="30" width="2" height="2" fill="white" />
+          <rect x="4" y="32" width="2" height="2" fill="white" />
+          <rect x="6" y="10" width="2" height="2" fill="white" />
+          <rect x="6" y="12" width="2" height="2" fill="white" />
+          <rect x="6" y="14" width="2" height="2" fill="white" />
+          <rect x="6" y="16" width="2" height="2" fill="white" />
+          <rect x="6" y="18" width="2" height="2" fill="white" />
+          <rect x="6" y="20" width="2" height="2" fill="white" />
+          <rect x="6" y="22" width="2" height="2" fill="white" />
+          <rect x="6" y="24" width="2" height="2" fill="white" />
+          <rect x="6" y="26" width="2" height="2" fill="white" />
+          <rect x="6" y="28" width="2" height="2" fill="white" />
+          <rect x="6" y="30" width="2" height="2" fill="white" />
+          <rect x="8" y="12" width="2" height="2" fill="white" />
+          <rect x="8" y="14" width="2" height="2" fill="white" />
+          <rect x="8" y="16" width="2" height="2" fill="white" />
+          <rect x="8" y="18" width="2" height="2" fill="white" />
+          <rect x="8" y="20" width="2" height="2" fill="white" />
+          <rect x="8" y="22" width="2" height="2" fill="white" />
+          <rect x="8" y="24" width="2" height="2" fill="white" />
+          <rect x="8" y="26" width="2" height="2" fill="white" />
+          <rect x="8" y="28" width="2" height="2" fill="white" />
+          <rect x="10" y="14" width="2" height="2" fill="white" />
+          <rect x="10" y="16" width="2" height="2" fill="white" />
+          <rect x="10" y="18" width="2" height="2" fill="white" />
+          <rect x="10" y="20" width="2" height="2" fill="white" />
+          <rect x="10" y="22" width="2" height="2" fill="white" />
+          <rect x="10" y="24" width="2" height="2" fill="white" />
+          <rect x="10" y="26" width="2" height="2" fill="white" />
+          <rect x="12" y="16" width="2" height="2" fill="white" />
+          <rect x="12" y="18" width="2" height="2" fill="white" />
+          <rect x="12" y="20" width="2" height="2" fill="white" />
+          <rect x="12" y="22" width="2" height="2" fill="white" />
+          <rect x="12" y="24" width="2" height="2" fill="white" />
+          <rect x="14" y="18" width="2" height="2" fill="white" />
+          <rect x="14" y="20" width="2" height="2" fill="white" />
+          <rect x="14" y="22" width="2" height="2" fill="white" />
+          <rect x="14" y="24" width="2" height="2" fill="white" />
+          <rect x="16" y="20" width="2" height="2" fill="white" />
+          <rect x="16" y="22" width="2" height="2" fill="white" />
+          <rect x="16" y="24" width="2" height="2" fill="white" />
+          <rect x="18" y="22" width="2" height="2" fill="white" />
+          <rect x="18" y="24" width="2" height="2" fill="white" />
+          <rect x="20" y="24" width="2" height="2" fill="white" />
         </svg>
+        
+        {/* Hover indicator - small pixel dot */}
+        {isHovering && (
+          <div
+            className="absolute"
+            style={{
+              right: "-4px",
+              top: "8px",
+              width: "6px",
+              height: "6px",
+              background: "#dc2626",
+              animation: "pulse 0.5s ease-in-out infinite",
+              imageRendering: "pixelated",
+            }}
+          />
+        )}
       </div>
     </>
   )
