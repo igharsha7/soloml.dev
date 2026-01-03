@@ -356,16 +356,21 @@
 
 .animate-marquee-left {
   animation: marquee-left 25s linear infinite;
+  transition: animation-duration 0.5s ease-out;
 }
 
 .animate-marquee-right {
   animation: marquee-right 25s linear infinite;
+  transition: animation-duration 0.5s ease-out;
 }
 
-/* Pause marquee on hover - requires parent to have group class */
-.carousel-container:hover .animate-marquee-left,
+/* Slow down marquee on hover - smooth deceleration effect */
+.carousel-container:hover .animate-marquee-left {
+  animation: marquee-left 100s linear infinite;
+}
+
 .carousel-container:hover .animate-marquee-right {
-  animation-play-state: paused;
+  animation: marquee-right 100s linear infinite;
 }
 
 @keyframes gradient-shift {

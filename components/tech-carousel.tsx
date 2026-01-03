@@ -1,11 +1,12 @@
 "use client"
 
 import { cn } from "@/lib/utils"
-import type { ComponentType, SVGProps } from "react"
+import { useState, useRef, useEffect, type ComponentType, type SVGProps } from "react"
 import Image from "next/image"
+import { motion, useMotionValue, useAnimationFrame } from "framer-motion"
+import { GlowingEffect } from "@/components/ui/glowing-effect"
 
 // Import icons from developer-icons
-// Using Light variants for logos that are black (GitHub, Vercel)
 import {
     Docker,
     Kubernetes,
@@ -48,7 +49,7 @@ function LocalIcon({ name, className }: { name: string; className?: string }) {
 interface TechItem {
     name: string
     Icon?: ComponentType<SVGProps<SVGSVGElement>>
-    localIcon?: string // For local SVG files
+    localIcon?: string
     url: string
     color: string
     invert?: boolean
@@ -123,6 +124,53 @@ const techCategories: TechCategory[] = [
 
 function TechCarousel({ category }: { category: TechCategory }) {
     const { title, techs, direction = "left" } = category
+    const [isHovered, setIsHovered] = useState(false)
+    const containerRef = useRef<HTMLDivElement>(null)
+    const [containerWidth, setContainerWidth] = useState(2000)
+
+    // Motion value for smooth x translation
+    const x = useMotionValue(direction === "right" ? -containerWidth / 2 : 0)
+    const speedRef = useRef(direction === "left" ? -60 : 60)
+    const targetSpeedRef = useRef(speedRef.current)
+
+    // Measure container width
+    useEffect(() => {
+        if (containerRef.current) {
+            const width = containerRef.current.scrollWidth
+            setContainerWidth(width)
+            if (direction === "right") {
+                x.set(-width / 2)
+            }
+        }
+    }, [techs, direction, x])
+
+    // Update target speed based on hover
+    useEffect(() => {
+        targetSpeedRef.current = isHovered
+            ? (direction === "left" ? -15 : 15) // Slow speed when hovered
+            : (direction === "left" ? -60 : 60)  // Normal speed
+    }, [isHovered, direction])
+
+    // Animation loop with smooth deceleration
+    useAnimationFrame((_, delta) => {
+        // Smoothly interpolate current speed towards target speed (creates deceleration effect)
+        const lerpFactor = 0.03 // Lower = smoother/slower transition
+        speedRef.current += (targetSpeedRef.current - speedRef.current) * lerpFactor
+
+        // Update position
+        const currentX = x.get()
+        let newX = currentX + speedRef.current * (delta / 1000)
+
+        // Loop the position seamlessly
+        const halfWidth = containerWidth / 2
+        if (direction === "left" && newX <= -halfWidth) {
+            newX += halfWidth
+        } else if (direction === "right" && newX >= 0) {
+            newX -= halfWidth
+        }
+
+        x.set(newX)
+    })
 
     // Duplicate items for seamless loop
     const items = [...techs, ...techs]
@@ -136,17 +184,20 @@ function TechCarousel({ category }: { category: TechCategory }) {
             </div>
 
             {/* Carousel Container */}
-            <div className="carousel-container relative overflow-hidden">
+            <div
+                className="relative overflow-hidden"
+                onMouseEnter={() => setIsHovered(true)}
+                onMouseLeave={() => setIsHovered(false)}
+            >
                 {/* Gradient Masks */}
                 <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
                 <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
-                {/* Scrolling Container - pauses on hover */}
-                <div
-                    className={cn(
-                        "flex gap-6 py-4 w-max will-change-transform",
-                        direction === "left" ? "animate-marquee-left" : "animate-marquee-right"
-                    )}
+                {/* Scrolling Container */}
+                <motion.div
+                    ref={containerRef}
+                    className="flex gap-6 py-4 w-max"
+                    style={{ x }}
                 >
                     {items.map((tech, index) => (
                         <a
@@ -154,14 +205,19 @@ function TechCarousel({ category }: { category: TechCategory }) {
                             href={tech.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group/item flex-shrink-0 flex items-center gap-3 px-4 py-3 rounded-xl border border-border/50 bg-card/30 backdrop-blur-sm transition-all duration-300 hover:border-primary/50 hover:bg-card/60 hover:scale-105 hover:-translate-y-1"
-                            style={{
-                                // @ts-ignore
-                                "--glow-color": tech.color,
-                            }}
+                            className="group/item relative flex-shrink-0 flex items-center gap-3 px-4 py-3 rounded-xl border border-border/50 bg-card/30 backdrop-blur-sm transition-all duration-300 hover:bg-card/60 hover:scale-105 hover:-translate-y-1"
                         >
-                            {/* Logo with glow on hover */}
-                            <div className="relative transition-all duration-300 group-hover/item:drop-shadow-[0_0_8px_var(--glow-color)]">
+                            {/* Glowing Effect */}
+                            <GlowingEffect
+                                spread={40}
+                                glow={true}
+                                disabled={false}
+                                proximity={64}
+                                inactiveZone={0.01}
+                            />
+
+                            {/* Logo */}
+                            <div className="relative z-10 transition-all duration-300">
                                 {tech.Icon ? (
                                     <tech.Icon
                                         className={cn(
@@ -178,12 +234,12 @@ function TechCarousel({ category }: { category: TechCategory }) {
                             </div>
 
                             {/* Name */}
-                            <span className="font-mono text-sm text-muted-foreground group-hover/item:text-foreground transition-colors whitespace-nowrap">
+                            <span className="relative z-10 font-mono text-sm text-muted-foreground group-hover/item:text-foreground transition-colors whitespace-nowrap">
                                 {tech.name}
                             </span>
                         </a>
                     ))}
-                </div>
+                </motion.div>
             </div>
         </div>
     )
