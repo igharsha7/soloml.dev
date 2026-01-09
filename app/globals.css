@@ -325,6 +325,28 @@
   animation: bounce-slow 2s ease-in-out infinite;
 }
 
+/* Mouse scroll wheel animation */
+@keyframes scroll-wheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(8px);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-wheel {
+  animation: scroll-wheel 1.5s ease-in-out infinite;
+}
+
 @keyframes pulse-glow {
 
   0%,

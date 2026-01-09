@@ -196,28 +196,50 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Animated ASCII Scroll Arrow */}
+      {/* Mouse Scroll Indicator */}
       <motion.div
         style={{ opacity }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-0 animate-fade-in stagger-6"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-3 animate-fade-in stagger-6"
       >
         <button
           onClick={() => {
             document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" })
           }}
-          className="group flex flex-col items-center gap-1 cursor-pointer transition-all duration-300 hover:scale-110"
+          className="group flex flex-col items-center gap-2 cursor-pointer transition-all duration-300 hover:scale-110"
           aria-label="Scroll to skills section"
         >
+          {/* Mouse SVG */}
+          <svg
+            width="24"
+            height="38"
+            viewBox="0 0 24 38"
+            fill="none"
+            className="text-muted-foreground group-hover:text-primary transition-colors duration-300"
+          >
+            {/* Mouse outline */}
+            <rect
+              x="1"
+              y="1"
+              width="22"
+              height="36"
+              rx="11"
+              stroke="currentColor"
+              strokeWidth="2"
+              fill="none"
+            />
+            {/* Scroll wheel - animated dot */}
+            <circle
+              cx="12"
+              cy="10"
+              r="3"
+              fill="currentColor"
+              className="animate-scroll-wheel"
+            />
+          </svg>
+
           <span className="font-mono text-[10px] text-muted-foreground group-hover:text-primary transition-colors">
             scroll
           </span>
-          <pre className="font-mono text-primary/70 text-xs leading-none group-hover:text-primary transition-colors animate-bounce-slow">
-            {`  │
-  │
-  │
- ╲│╱
-  V`}
-          </pre>
         </button>
       </motion.div>
     </section>
