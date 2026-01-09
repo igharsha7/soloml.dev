@@ -196,12 +196,29 @@ export function HeroSection() {
         </div>
       </div>
 
+      {/* Animated ASCII Scroll Arrow */}
       <motion.div
         style={{ opacity }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 animate-fade-in stagger-6"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-0 animate-fade-in stagger-6"
       >
-        <span className="font-mono text-xs text-muted-foreground">scroll</span>
-        <div className="w-px h-12 bg-gradient-to-b from-primary/50 to-transparent animate-pulse" />
+        <button
+          onClick={() => {
+            document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" })
+          }}
+          className="group flex flex-col items-center gap-1 cursor-pointer transition-all duration-300 hover:scale-110"
+          aria-label="Scroll to skills section"
+        >
+          <span className="font-mono text-[10px] text-muted-foreground group-hover:text-primary transition-colors">
+            scroll
+          </span>
+          <pre className="font-mono text-primary/70 text-xs leading-none group-hover:text-primary transition-colors animate-bounce-slow">
+            {`  │
+  │
+  │
+ ╲│╱
+  V`}
+          </pre>
+        </button>
       </motion.div>
     </section>
   )
