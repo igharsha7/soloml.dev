@@ -1,3 +1,5 @@
+import { withContentlayer } from "next-contentlayer2"
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   typescript: {
@@ -6,6 +8,8 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // Silence Turbopack warning - contentlayer uses webpack
+  turbopack: {},
 }
 
-export default nextConfig
+export default withContentlayer(nextConfig)

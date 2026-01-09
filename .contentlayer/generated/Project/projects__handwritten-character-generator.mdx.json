@@ -1,0 +1,33 @@
+{
+  "title": "Handwritten Character Generator",
+  "description": "Generates handwritten letters and digits using a GAN (Generative Adversarial Network) trained on the EMNIST dataset.",
+  "tags": [
+    "Python",
+    "TensorFlow",
+    "GAN",
+    "Deep Learning",
+    "EMNIST"
+  ],
+  "status": "shipped",
+  "year": "2025",
+  "stars": 0,
+  "forks": 0,
+  "url": "https://github.com/igharsha7/Handwritten-Character-Generator-using-TensorFlow-GAN-",
+  "featured": true,
+  "highlight": false,
+  "order": 3,
+  "body": {
+    "raw": "\n## Overview\n\nA deep learning project that uses Generative Adversarial Networks to create realistic handwritten characters. Trained on the Extended MNIST (EMNIST) dataset which includes letters and digits.\n\n### Technical Highlights\n\n- **Generator Network**: Creates synthetic handwritten characters\n- **Discriminator Network**: Distinguishes real from generated samples\n- **EMNIST Dataset**: 62 character classes (digits + uppercase + lowercase)\n- **TensorFlow Implementation**: Built with TensorFlow 2.x\n",
+    "code": "var Component=(()=>{var g=Object.create;var a=Object.defineProperty;var u=Object.getOwnPropertyDescriptor;var w=Object.getOwnPropertyNames;var p=Object.getPrototypeOf,m=Object.prototype.hasOwnProperty;var N=(t,e)=>()=>(e||t((e={exports:{}}).exports,e),e.exports),x=(t,e)=>{for(var n in e)a(t,n,{get:e[n],enumerable:!0})},o=(t,e,n,s)=>{if(e&&typeof e==\"object\"||typeof e==\"function\")for(let i of w(e))!m.call(t,i)&&i!==n&&a(t,i,{get:()=>e[i],enumerable:!(s=u(e,i))||s.enumerable});return t};var T=(t,e,n)=>(n=t!=null?g(p(t)):{},o(e||!t||!t.__esModule?a(n,\"default\",{value:t,enumerable:!0}):n,t)),G=t=>o(a({},\"__esModule\",{value:!0}),t);var h=N((j,c)=>{c.exports=_jsx_runtime});var M={};x(M,{default:()=>d,frontmatter:()=>f});var r=T(h()),f={title:\"Handwritten Character Generator\",description:\"Generates handwritten letters and digits using a GAN (Generative Adversarial Network) trained on the EMNIST dataset.\",tags:[\"Python\",\"TensorFlow\",\"GAN\",\"Deep Learning\",\"EMNIST\"],status:\"shipped\",year:\"2025\",stars:0,forks:0,url:\"https://github.com/igharsha7/Handwritten-Character-Generator-using-TensorFlow-GAN-\",featured:!0,order:3};function l(t){let e={h2:\"h2\",h3:\"h3\",li:\"li\",p:\"p\",strong:\"strong\",ul:\"ul\",...t.components};return(0,r.jsxs)(r.Fragment,{children:[(0,r.jsx)(e.h2,{children:\"Overview\"}),`\n`,(0,r.jsx)(e.p,{children:\"A deep learning project that uses Generative Adversarial Networks to create realistic handwritten characters. Trained on the Extended MNIST (EMNIST) dataset which includes letters and digits.\"}),`\n`,(0,r.jsx)(e.h3,{children:\"Technical Highlights\"}),`\n`,(0,r.jsxs)(e.ul,{children:[`\n`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:\"Generator Network\"}),\": Creates synthetic handwritten characters\"]}),`\n`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:\"Discriminator Network\"}),\": Distinguishes real from generated samples\"]}),`\n`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:\"EMNIST Dataset\"}),\": 62 character classes (digits + uppercase + lowercase)\"]}),`\n`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:\"TensorFlow Implementation\"}),\": Built with TensorFlow 2.x\"]}),`\n`]})]})}function d(t={}){let{wrapper:e}=t.components||{};return e?(0,r.jsx)(e,{...t,children:(0,r.jsx)(l,{...t})}):l(t)}return G(M);})();\n;return Component;"
+  },
+  "_id": "projects/handwritten-character-generator.mdx",
+  "_raw": {
+    "sourceFilePath": "projects/handwritten-character-generator.mdx",
+    "sourceFileName": "handwritten-character-generator.mdx",
+    "sourceFileDir": "projects",
+    "contentType": "mdx",
+    "flattenedPath": "projects/handwritten-character-generator"
+  },
+  "type": "Project",
+  "slug": "handwritten-character-generator"
+}

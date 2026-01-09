@@ -1,0 +1,202 @@
+[
+  {
+    "title": "Hand Gesture Recognition",
+    "description": "A CNN-based model that classifies hand gestures from images. Recognizes various gestures for potential use in sign language interpretation.",
+    "tags": [
+      "Python",
+      "TensorFlow",
+      "CNN",
+      "Computer Vision",
+      "Image Classification"
+    ],
+    "status": "shipped",
+    "year": "2024",
+    "stars": 0,
+    "forks": 0,
+    "url": "https://github.com/igharsha7/Hand-gesture-recognition",
+    "featured": false,
+    "highlight": false,
+    "order": 5,
+    "body": {
+      "raw": "\n## Overview\n\nA deep learning image classification model trained to recognize different hand gestures. Uses a Convolutional Neural Network (CNN) architecture for accurate gesture detection.\n\n### Applications\n\n- Sign language interpretation\n- Gesture-based user interfaces\n- Accessibility tools\n- Human-computer interaction\n",
+      "code": "var Component=(()=>{var h=Object.create;var s=Object.defineProperty;var g=Object.getOwnPropertyDescriptor;var m=Object.getOwnPropertyNames;var p=Object.getPrototypeOf,f=Object.prototype.hasOwnProperty;var x=(n,e)=>()=>(e||n((e={exports:{}}).exports,e),e.exports),C=(n,e)=>{for(var i in e)s(n,i,{get:e[i],enumerable:!0})},a=(n,e,i,o)=>{if(e&&typeof e==\"object\"||typeof e==\"function\")for(let r of m(e))!f.call(n,r)&&r!==i&&s(n,r,{get:()=>e[r],enumerable:!(o=g(e,r))||o.enumerable});return n};var N=(n,e,i)=>(i=n!=null?h(p(n)):{},a(e||!n||!n.__esModule?s(i,\"default\",{value:n,enumerable:!0}):i,n)),_=n=>a(s({},\"__esModule\",{value:!0}),n);var l=x((w,c)=>{c.exports=_jsx_runtime});var b={};C(b,{default:()=>d,frontmatter:()=>j});var t=N(l()),j={title:\"Hand Gesture Recognition\",description:\"A CNN-based model that classifies hand gestures from images. Recognizes various gestures for potential use in sign language interpretation.\",tags:[\"Python\",\"TensorFlow\",\"CNN\",\"Computer Vision\",\"Image Classification\"],status:\"shipped\",year:\"2024\",stars:0,forks:0,url:\"https://github.com/igharsha7/Hand-gesture-recognition\",featured:!1,order:5};function u(n){let e={h2:\"h2\",h3:\"h3\",li:\"li\",p:\"p\",ul:\"ul\",...n.components};return(0,t.jsxs)(t.Fragment,{children:[(0,t.jsx)(e.h2,{children:\"Overview\"}),`\n`,(0,t.jsx)(e.p,{children:\"A deep learning image classification model trained to recognize different hand gestures. Uses a Convolutional Neural Network (CNN) architecture for accurate gesture detection.\"}),`\n`,(0,t.jsx)(e.h3,{children:\"Applications\"}),`\n`,(0,t.jsxs)(e.ul,{children:[`\n`,(0,t.jsx)(e.li,{children:\"Sign language interpretation\"}),`\n`,(0,t.jsx)(e.li,{children:\"Gesture-based user interfaces\"}),`\n`,(0,t.jsx)(e.li,{children:\"Accessibility tools\"}),`\n`,(0,t.jsx)(e.li,{children:\"Human-computer interaction\"}),`\n`]})]})}function d(n={}){let{wrapper:e}=n.components||{};return e?(0,t.jsx)(e,{...n,children:(0,t.jsx)(u,{...n})}):u(n)}return _(b);})();\n;return Component;"
+    },
+    "_id": "projects/hand-gesture-recognition.mdx",
+    "_raw": {
+      "sourceFilePath": "projects/hand-gesture-recognition.mdx",
+      "sourceFileName": "hand-gesture-recognition.mdx",
+      "sourceFileDir": "projects",
+      "contentType": "mdx",
+      "flattenedPath": "projects/hand-gesture-recognition"
+    },
+    "type": "Project",
+    "slug": "hand-gesture-recognition"
+  },
+  {
+    "title": "Handwritten Character Generator",
+    "description": "Generates handwritten letters and digits using a GAN (Generative Adversarial Network) trained on the EMNIST dataset.",
+    "tags": [
+      "Python",
+      "TensorFlow",
+      "GAN",
+      "Deep Learning",
+      "EMNIST"
+    ],
+    "status": "shipped",
+    "year": "2025",
+    "stars": 0,
+    "forks": 0,
+    "url": "https://github.com/igharsha7/Handwritten-Character-Generator-using-TensorFlow-GAN-",
+    "featured": true,
+    "highlight": false,
+    "order": 3,
+    "body": {
+      "raw": "\n## Overview\n\nA deep learning project that uses Generative Adversarial Networks to create realistic handwritten characters. Trained on the Extended MNIST (EMNIST) dataset which includes letters and digits.\n\n### Technical Highlights\n\n- **Generator Network**: Creates synthetic handwritten characters\n- **Discriminator Network**: Distinguishes real from generated samples\n- **EMNIST Dataset**: 62 character classes (digits + uppercase + lowercase)\n- **TensorFlow Implementation**: Built with TensorFlow 2.x\n",
+      "code": "var Component=(()=>{var g=Object.create;var a=Object.defineProperty;var u=Object.getOwnPropertyDescriptor;var w=Object.getOwnPropertyNames;var p=Object.getPrototypeOf,m=Object.prototype.hasOwnProperty;var N=(t,e)=>()=>(e||t((e={exports:{}}).exports,e),e.exports),x=(t,e)=>{for(var n in e)a(t,n,{get:e[n],enumerable:!0})},o=(t,e,n,s)=>{if(e&&typeof e==\"object\"||typeof e==\"function\")for(let i of w(e))!m.call(t,i)&&i!==n&&a(t,i,{get:()=>e[i],enumerable:!(s=u(e,i))||s.enumerable});return t};var T=(t,e,n)=>(n=t!=null?g(p(t)):{},o(e||!t||!t.__esModule?a(n,\"default\",{value:t,enumerable:!0}):n,t)),G=t=>o(a({},\"__esModule\",{value:!0}),t);var h=N((j,c)=>{c.exports=_jsx_runtime});var M={};x(M,{default:()=>d,frontmatter:()=>f});var r=T(h()),f={title:\"Handwritten Character Generator\",description:\"Generates handwritten letters and digits using a GAN (Generative Adversarial Network) trained on the EMNIST dataset.\",tags:[\"Python\",\"TensorFlow\",\"GAN\",\"Deep Learning\",\"EMNIST\"],status:\"shipped\",year:\"2025\",stars:0,forks:0,url:\"https://github.com/igharsha7/Handwritten-Character-Generator-using-TensorFlow-GAN-\",featured:!0,order:3};function l(t){let e={h2:\"h2\",h3:\"h3\",li:\"li\",p:\"p\",strong:\"strong\",ul:\"ul\",...t.components};return(0,r.jsxs)(r.Fragment,{children:[(0,r.jsx)(e.h2,{children:\"Overview\"}),`\n`,(0,r.jsx)(e.p,{children:\"A deep learning project that uses Generative Adversarial Networks to create realistic handwritten characters. Trained on the Extended MNIST (EMNIST) dataset which includes letters and digits.\"}),`\n`,(0,r.jsx)(e.h3,{children:\"Technical Highlights\"}),`\n`,(0,r.jsxs)(e.ul,{children:[`\n`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:\"Generator Network\"}),\": Creates synthetic handwritten characters\"]}),`\n`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:\"Discriminator Network\"}),\": Distinguishes real from generated samples\"]}),`\n`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:\"EMNIST Dataset\"}),\": 62 character classes (digits + uppercase + lowercase)\"]}),`\n`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:\"TensorFlow Implementation\"}),\": Built with TensorFlow 2.x\"]}),`\n`]})]})}function d(t={}){let{wrapper:e}=t.components||{};return e?(0,r.jsx)(e,{...t,children:(0,r.jsx)(l,{...t})}):l(t)}return G(M);})();\n;return Component;"
+    },
+    "_id": "projects/handwritten-character-generator.mdx",
+    "_raw": {
+      "sourceFilePath": "projects/handwritten-character-generator.mdx",
+      "sourceFileName": "handwritten-character-generator.mdx",
+      "sourceFileDir": "projects",
+      "contentType": "mdx",
+      "flattenedPath": "projects/handwritten-character-generator"
+    },
+    "type": "Project",
+    "slug": "handwritten-character-generator"
+  },
+  {
+    "title": "Handwritten Digit Recognition",
+    "description": "A Machine Learning model for recognizing handwritten digits using CNNs. Built as part of GDGC GITAM AI/ML Team project.",
+    "tags": [
+      "Python",
+      "TensorFlow",
+      "CNN",
+      "MNIST",
+      "Jupyter"
+    ],
+    "status": "shipped",
+    "year": "2024",
+    "stars": 0,
+    "forks": 1,
+    "url": "https://github.com/igharsha7/Handwritten-Digit-Recognition",
+    "featured": false,
+    "highlight": false,
+    "order": 6,
+    "body": {
+      "raw": "\n## Overview\n\nA classic deep learning project implementing handwritten digit recognition. Uses the MNIST dataset and a Convolutional Neural Network architecture for high accuracy classification.\n\n### Project Highlights\n\n- **MNIST Dataset**: 60,000 training + 10,000 test images\n- **CNN Architecture**: Multiple conv layers with pooling\n- **High Accuracy**: Achieves >98% accuracy on test set\n- **Team Project**: Built with GDGC GITAM AI/ML Team\n",
+      "code": "var Component=(()=>{var d=Object.create;var o=Object.defineProperty;var u=Object.getOwnPropertyDescriptor;var p=Object.getOwnPropertyNames;var m=Object.getPrototypeOf,f=Object.prototype.hasOwnProperty;var M=(n,t)=>()=>(t||n((t={exports:{}}).exports,t),t.exports),N=(n,t)=>{for(var i in t)o(n,i,{get:t[i],enumerable:!0})},s=(n,t,i,c)=>{if(t&&typeof t==\"object\"||typeof t==\"function\")for(let r of p(t))!f.call(n,r)&&r!==i&&o(n,r,{get:()=>t[r],enumerable:!(c=u(t,r))||c.enumerable});return n};var w=(n,t,i)=>(i=n!=null?d(m(n)):{},s(t||!n||!n.__esModule?o(i,\"default\",{value:n,enumerable:!0}):i,n)),j=n=>s(o({},\"__esModule\",{value:!0}),n);var l=M((y,a)=>{a.exports=_jsx_runtime});var A={};N(A,{default:()=>g,frontmatter:()=>x});var e=w(l()),x={title:\"Handwritten Digit Recognition\",description:\"A Machine Learning model for recognizing handwritten digits using CNNs. Built as part of GDGC GITAM AI/ML Team project.\",tags:[\"Python\",\"TensorFlow\",\"CNN\",\"MNIST\",\"Jupyter\"],status:\"shipped\",year:\"2024\",stars:0,forks:1,url:\"https://github.com/igharsha7/Handwritten-Digit-Recognition\",featured:!1,order:6};function h(n){let t={h2:\"h2\",h3:\"h3\",li:\"li\",p:\"p\",strong:\"strong\",ul:\"ul\",...n.components};return(0,e.jsxs)(e.Fragment,{children:[(0,e.jsx)(t.h2,{children:\"Overview\"}),`\n`,(0,e.jsx)(t.p,{children:\"A classic deep learning project implementing handwritten digit recognition. Uses the MNIST dataset and a Convolutional Neural Network architecture for high accuracy classification.\"}),`\n`,(0,e.jsx)(t.h3,{children:\"Project Highlights\"}),`\n`,(0,e.jsxs)(t.ul,{children:[`\n`,(0,e.jsxs)(t.li,{children:[(0,e.jsx)(t.strong,{children:\"MNIST Dataset\"}),\": 60,000 training + 10,000 test images\"]}),`\n`,(0,e.jsxs)(t.li,{children:[(0,e.jsx)(t.strong,{children:\"CNN Architecture\"}),\": Multiple conv layers with pooling\"]}),`\n`,(0,e.jsxs)(t.li,{children:[(0,e.jsx)(t.strong,{children:\"High Accuracy\"}),\": Achieves >98% accuracy on test set\"]}),`\n`,(0,e.jsxs)(t.li,{children:[(0,e.jsx)(t.strong,{children:\"Team Project\"}),\": Built with GDGC GITAM AI/ML Team\"]}),`\n`]})]})}function g(n={}){let{wrapper:t}=n.components||{};return t?(0,e.jsx)(t,{...n,children:(0,e.jsx)(h,{...n})}):h(n)}return j(A);})();\n;return Component;"
+    },
+    "_id": "projects/handwritten-digit-recognition.mdx",
+    "_raw": {
+      "sourceFilePath": "projects/handwritten-digit-recognition.mdx",
+      "sourceFileName": "handwritten-digit-recognition.mdx",
+      "sourceFileDir": "projects",
+      "contentType": "mdx",
+      "flattenedPath": "projects/handwritten-digit-recognition"
+    },
+    "type": "Project",
+    "slug": "handwritten-digit-recognition"
+  },
+  {
+    "title": "Image Analyser AWS Rekognition",
+    "description": "Collects images from public Google Drive folder and uses AWS Rekognition to analyse the images and also compress them to store in S3 bucket.",
+    "tags": [
+      "TypeScript",
+      "AWS",
+      "Rekognition",
+      "S3",
+      "Google Drive API"
+    ],
+    "status": "shipped",
+    "year": "2025",
+    "stars": 0,
+    "forks": 0,
+    "url": "https://github.com/igharsha7/Image-analyser-using-AWS-Rekognition",
+    "homepage": "https://aws-rekog-image-analyzer.vercel.app/",
+    "featured": true,
+    "highlight": true,
+    "order": 1,
+    "body": {
+      "raw": "\n## Overview\n\nThis project demonstrates cloud-native image processing using AWS services. It automatically fetches images from a public Google Drive folder, analyzes them using AWS Rekognition for object detection and labeling, and stores the compressed versions in S3.\n\n### Key Features\n\n- **Google Drive Integration**: Automatically fetches images from public folders\n- **AWS Rekognition**: Detects labels, objects, and scenes in images\n- **Image Compression**: Optimizes images before S3 storage\n- **Scalable Architecture**: Built to handle large image collections\n",
+      "code": "var Component=(()=>{var m=Object.create;var r=Object.defineProperty;var d=Object.getOwnPropertyDescriptor;var u=Object.getOwnPropertyNames;var p=Object.getPrototypeOf,f=Object.prototype.hasOwnProperty;var S=(t,e)=>()=>(e||t((e={exports:{}}).exports,e),e.exports),b=(t,e)=>{for(var i in e)r(t,i,{get:e[i],enumerable:!0})},a=(t,e,i,s)=>{if(e&&typeof e==\"object\"||typeof e==\"function\")for(let o of u(e))!f.call(t,o)&&o!==i&&r(t,o,{get:()=>e[o],enumerable:!(s=d(e,o))||s.enumerable});return t};var y=(t,e,i)=>(i=t!=null?m(p(t)):{},a(e||!t||!t.__esModule?r(i,\"default\",{value:t,enumerable:!0}):i,t)),A=t=>a(r({},\"__esModule\",{value:!0}),t);var c=S((j,l)=>{l.exports=_jsx_runtime});var k={};b(k,{default:()=>h,frontmatter:()=>v});var n=y(c()),v={title:\"Image Analyser AWS Rekognition\",description:\"Collects images from public Google Drive folder and uses AWS Rekognition to analyse the images and also compress them to store in S3 bucket.\",tags:[\"TypeScript\",\"AWS\",\"Rekognition\",\"S3\",\"Google Drive API\"],status:\"shipped\",year:\"2025\",stars:0,forks:0,url:\"https://github.com/igharsha7/Image-analyser-using-AWS-Rekognition\",homepage:\"https://aws-rekog-image-analyzer.vercel.app/\",featured:!0,highlight:!0,order:1};function g(t){let e={h2:\"h2\",h3:\"h3\",li:\"li\",p:\"p\",strong:\"strong\",ul:\"ul\",...t.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)(e.h2,{children:\"Overview\"}),`\n`,(0,n.jsx)(e.p,{children:\"This project demonstrates cloud-native image processing using AWS services. It automatically fetches images from a public Google Drive folder, analyzes them using AWS Rekognition for object detection and labeling, and stores the compressed versions in S3.\"}),`\n`,(0,n.jsx)(e.h3,{children:\"Key Features\"}),`\n`,(0,n.jsxs)(e.ul,{children:[`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"Google Drive Integration\"}),\": Automatically fetches images from public folders\"]}),`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"AWS Rekognition\"}),\": Detects labels, objects, and scenes in images\"]}),`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"Image Compression\"}),\": Optimizes images before S3 storage\"]}),`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"Scalable Architecture\"}),\": Built to handle large image collections\"]}),`\n`]})]})}function h(t={}){let{wrapper:e}=t.components||{};return e?(0,n.jsx)(e,{...t,children:(0,n.jsx)(g,{...t})}):g(t)}return A(k);})();\n;return Component;"
+    },
+    "_id": "projects/image-analyser-rekognition.mdx",
+    "_raw": {
+      "sourceFilePath": "projects/image-analyser-rekognition.mdx",
+      "sourceFileName": "image-analyser-rekognition.mdx",
+      "sourceFileDir": "projects",
+      "contentType": "mdx",
+      "flattenedPath": "projects/image-analyser-rekognition"
+    },
+    "type": "Project",
+    "slug": "image-analyser-rekognition"
+  },
+  {
+    "title": "Lost & Found Web App",
+    "description": "A web application to post items that were lost and find them in the college campus. Features image upload, search, and claim system.",
+    "tags": [
+      "JavaScript",
+      "React",
+      "Node.js",
+      "MongoDB",
+      "Full Stack"
+    ],
+    "status": "shipped",
+    "year": "2025",
+    "stars": 0,
+    "forks": 0,
+    "url": "https://github.com/igharsha7/Lost-and-Found-Web-App",
+    "homepage": "https://studio--campusfind-ufhdy.us-central1.hosted.app",
+    "featured": true,
+    "highlight": false,
+    "order": 4,
+    "body": {
+      "raw": "\n## Overview\n\nA full-stack web application designed to help students and staff find lost items on campus. Users can post lost or found items with photos, and the system helps connect finders with owners.\n\n### Features\n\n- **Post Lost/Found Items**: Upload images and descriptions\n- **Search & Filter**: Find items by category, location, date\n- **Claim System**: Verification process for claiming items\n- **Notifications**: Get alerts when matching items are posted\n",
+      "code": "var Component=(()=>{var p=Object.create;var o=Object.defineProperty;var m=Object.getOwnPropertyDescriptor;var u=Object.getOwnPropertyNames;var g=Object.getPrototypeOf,f=Object.prototype.hasOwnProperty;var F=(e,t)=>()=>(t||e((t={exports:{}}).exports,t),t.exports),w=(e,t)=>{for(var s in t)o(e,s,{get:t[s],enumerable:!0})},a=(e,t,s,r)=>{if(t&&typeof t==\"object\"||typeof t==\"function\")for(let i of u(t))!f.call(e,i)&&i!==s&&o(e,i,{get:()=>t[i],enumerable:!(r=m(t,i))||r.enumerable});return e};var x=(e,t,s)=>(s=e!=null?p(g(e)):{},a(t||!e||!e.__esModule?o(s,\"default\",{value:e,enumerable:!0}):s,e)),y=e=>a(o({},\"__esModule\",{value:!0}),e);var l=F((A,c)=>{c.exports=_jsx_runtime});var b={};w(b,{default:()=>h,frontmatter:()=>_});var n=x(l()),_={title:\"Lost & Found Web App\",description:\"A web application to post items that were lost and find them in the college campus. Features image upload, search, and claim system.\",tags:[\"JavaScript\",\"React\",\"Node.js\",\"MongoDB\",\"Full Stack\"],status:\"shipped\",year:\"2025\",stars:0,forks:0,url:\"https://github.com/igharsha7/Lost-and-Found-Web-App\",homepage:\"https://studio--campusfind-ufhdy.us-central1.hosted.app\",featured:!0,order:4};function d(e){let t={h2:\"h2\",h3:\"h3\",li:\"li\",p:\"p\",strong:\"strong\",ul:\"ul\",...e.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)(t.h2,{children:\"Overview\"}),`\n`,(0,n.jsx)(t.p,{children:\"A full-stack web application designed to help students and staff find lost items on campus. Users can post lost or found items with photos, and the system helps connect finders with owners.\"}),`\n`,(0,n.jsx)(t.h3,{children:\"Features\"}),`\n`,(0,n.jsxs)(t.ul,{children:[`\n`,(0,n.jsxs)(t.li,{children:[(0,n.jsx)(t.strong,{children:\"Post Lost/Found Items\"}),\": Upload images and descriptions\"]}),`\n`,(0,n.jsxs)(t.li,{children:[(0,n.jsx)(t.strong,{children:\"Search & Filter\"}),\": Find items by category, location, date\"]}),`\n`,(0,n.jsxs)(t.li,{children:[(0,n.jsx)(t.strong,{children:\"Claim System\"}),\": Verification process for claiming items\"]}),`\n`,(0,n.jsxs)(t.li,{children:[(0,n.jsx)(t.strong,{children:\"Notifications\"}),\": Get alerts when matching items are posted\"]}),`\n`]})]})}function h(e={}){let{wrapper:t}=e.components||{};return t?(0,n.jsx)(t,{...e,children:(0,n.jsx)(d,{...e})}):d(e)}return y(b);})();\n;return Component;"
+    },
+    "_id": "projects/lost-and-found.mdx",
+    "_raw": {
+      "sourceFilePath": "projects/lost-and-found.mdx",
+      "sourceFileName": "lost-and-found.mdx",
+      "sourceFileDir": "projects",
+      "contentType": "mdx",
+      "flattenedPath": "projects/lost-and-found"
+    },
+    "type": "Project",
+    "slug": "lost-and-found"
+  },
+  {
+    "title": "Web UI Detection",
+    "description": "YOLO model that detects Web UI elements like buttons, input fields, checkboxes, and other components in screenshots.",
+    "tags": [
+      "Python",
+      "YOLO",
+      "Computer Vision",
+      "Object Detection",
+      "Jupyter"
+    ],
+    "status": "shipped",
+    "year": "2025",
+    "stars": 0,
+    "forks": 1,
+    "url": "https://github.com/igharsha7/WebUIDetection",
+    "featured": true,
+    "highlight": false,
+    "order": 2,
+    "body": {
+      "raw": "\n## Overview\n\nA custom-trained YOLO object detection model specifically designed to identify and localize web UI elements in screenshots and images.\n\n### Use Cases\n\n- Automated UI testing\n- Accessibility analysis\n- Design system validation\n- UI component extraction\n",
+      "code": "var Component=(()=>{var m=Object.create;var o=Object.defineProperty;var u=Object.getOwnPropertyDescriptor;var p=Object.getOwnPropertyNames;var x=Object.getPrototypeOf,b=Object.prototype.hasOwnProperty;var f=(t,e)=>()=>(e||t((e={exports:{}}).exports,e),e.exports),g=(t,e)=>{for(var i in e)o(t,i,{get:e[i],enumerable:!0})},c=(t,e,i,r)=>{if(e&&typeof e==\"object\"||typeof e==\"function\")for(let s of p(e))!b.call(t,s)&&s!==i&&o(t,s,{get:()=>e[s],enumerable:!(r=u(e,s))||r.enumerable});return t};var y=(t,e,i)=>(i=t!=null?m(x(t)):{},c(e||!t||!t.__esModule?o(i,\"default\",{value:t,enumerable:!0}):i,t)),O=t=>c(o({},\"__esModule\",{value:!0}),t);var a=f((D,l)=>{l.exports=_jsx_runtime});var U={};g(U,{default:()=>h,frontmatter:()=>j});var n=y(a()),j={title:\"Web UI Detection\",description:\"YOLO model that detects Web UI elements like buttons, input fields, checkboxes, and other components in screenshots.\",tags:[\"Python\",\"YOLO\",\"Computer Vision\",\"Object Detection\",\"Jupyter\"],status:\"shipped\",year:\"2025\",stars:0,forks:1,url:\"https://github.com/igharsha7/WebUIDetection\",featured:!0,order:2};function d(t){let e={h2:\"h2\",h3:\"h3\",li:\"li\",p:\"p\",ul:\"ul\",...t.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)(e.h2,{children:\"Overview\"}),`\n`,(0,n.jsx)(e.p,{children:\"A custom-trained YOLO object detection model specifically designed to identify and localize web UI elements in screenshots and images.\"}),`\n`,(0,n.jsx)(e.h3,{children:\"Use Cases\"}),`\n`,(0,n.jsxs)(e.ul,{children:[`\n`,(0,n.jsx)(e.li,{children:\"Automated UI testing\"}),`\n`,(0,n.jsx)(e.li,{children:\"Accessibility analysis\"}),`\n`,(0,n.jsx)(e.li,{children:\"Design system validation\"}),`\n`,(0,n.jsx)(e.li,{children:\"UI component extraction\"}),`\n`]})]})}function h(t={}){let{wrapper:e}=t.components||{};return e?(0,n.jsx)(e,{...t,children:(0,n.jsx)(d,{...t})}):d(t)}return O(U);})();\n;return Component;"
+    },
+    "_id": "projects/web-ui-detection.mdx",
+    "_raw": {
+      "sourceFilePath": "projects/web-ui-detection.mdx",
+      "sourceFileName": "web-ui-detection.mdx",
+      "sourceFileDir": "projects",
+      "contentType": "mdx",
+      "flattenedPath": "projects/web-ui-detection"
+    },
+    "type": "Project",
+    "slug": "web-ui-detection"
+  }
+]

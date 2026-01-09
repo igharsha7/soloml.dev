@@ -4,118 +4,10 @@ import { useState } from "react"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { Github, Star, GitFork, ExternalLink, Sparkles } from "lucide-react"
+import { allProjects, type Project } from "contentlayer/generated"
 
-const projects = [
-  {
-    id: 0,
-    title: "EinUI",
-    description:
-      "A collection of beautiful, ready-made Liquid Glass UI components you can preview, copy, and drop into any web app. Built on Tailwind, shadcn/ui, and Radix UI primitives.",
-    tags: ["TypeScript", "Next.js 16", "shadcn", "Radix UI", "Tailwind"],
-    status: "in-progress",
-    year: "2025",
-    stars: 34,
-    forks: 1,
-    url: "https://github.com/ehsanghaffar/einui",
-    homepage: "https://ui.eindev.ir",
-    featured: true,
-    highlight: true,
-  },
-  {
-    id: 1,
-    title: "EinBioGPT",
-    description:
-      "An intelligent web application built with Next.js, Tailwind CSS, and OpenAI's GPT models. Generates engaging and personalized bios for social media platforms.",
-    tags: ["TypeScript", "Next.js", "GPT", "LangChain"],
-    status: "shipped",
-    year: "2023",
-    stars: 17,
-    forks: 8,
-    url: "https://github.com/ehsanghaffar/einbiogpt",
-    homepage: "https://bio.eindev.ir/",
-    featured: true,
-  },
-  {
-    id: 2,
-    title: "JavaScript Playground",
-    description:
-      "A collection of JavaScript code snippets, algorithms, and mini-projects for learning and reference purposes.",
-    tags: ["JavaScript", "Algorithms", "Snippets"],
-    status: "shipped",
-    year: "2020",
-    stars: 19,
-    forks: 5,
-    url: "https://github.com/ehsanghaffar/javascript-playground",
-    featured: false,
-  },
-  {
-    id: 3,
-    title: "Next.js 16 Docker Starter",
-    description:
-      "A batteries-included starter for building Next.js 16.1.0 apps with App Router, PNPM, Tailwind v4+, Next-Auth v5, and multi-stage Docker setup.",
-    tags: ["Next.js 16.1.0", "Docker", "Tailwind v4"],
-    status: "in-progress",
-    year: "2025",
-    stars: 9,
-    forks: 4,
-    url: "https://github.com/ehsanghaffar/next16-docker-tw4-starter",
-    homepage: "https://nextjs-16-docker.vercel.app",
-    featured: true,
-  },
-  {
-    id: 4,
-    title: "Awesome Clubhouses",
-    description:
-      "Curated list of resources for Clubhouse, the voice-based social network where people come together to talk, listen and learn.",
-    tags: ["Python", "Awesome List", "Social"],
-    status: "archived",
-    year: "2022",
-    stars: 41,
-    forks: 8,
-    url: "https://github.com/ehsanghaffar/awesome-clubhouse",
-    homepage: "https://ehsanghaffar.github.io/awesome-clubhouse/",
-    featured: false,
-  },
-  {
-    id: 5,
-    title: "LLM Practice",
-    description:
-      "A self-hosted personal chatbot API with FastAPI. Interact with Llama2 and other open-source LLMs for natural language conversations.",
-    tags: ["Python", "FastAPI", "Llama2", "MCP"],
-    status: "shipped",
-    year: "2023",
-    stars: 13,
-    forks: 3,
-    url: "https://github.com/ehsanghaffar/llm-practice",
-    featured: false,
-  },
-  {
-    id: 6,
-    title: "Hand-Build Linux",
-    description:
-      "A minimal, customizable Linux distribution built from scratch using the Linux kernel, BusyBox, and Syslinux bootloader.",
-    tags: ["Shell", "Linux", "Docker"],
-    status: "in-progress",
-    year: "2025",
-    stars: 8,
-    forks: 1,
-    url: "https://github.com/ehsanghaffar/handbuilt-linux",
-    featured: true,
-  },
-  {
-    id: 7,
-    title: "Next.js AppDir Template",
-    description:
-      "An all-inclusive Next.js web application template showcasing seamless integration of Next.js, Docker, MongoDB, and Tailwind CSS.",
-    tags: ["TypeScript", "Next.js", "Docker", "MongoDB"],
-    status: "shipped",
-    year: "2023",
-    stars: 19,
-    forks: 6,
-    url: "https://github.com/ehsanghaffar/nextjs-appdir-docker",
-    featured: false,
-  },
-]
+// Sort projects by order field
+const projects = allProjects.sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
 
 const filters = ["all", "shipped", "in-progress", "archived"]
 
@@ -123,7 +15,9 @@ export function ProjectsGrid() {
   const [activeFilter, setActiveFilter] = useState("all")
 
   const filteredProjects =
-    activeFilter === "all" ? projects.slice(0, 6) : projects.filter((p) => p.status === activeFilter).slice(0, 6)
+    activeFilter === "all"
+      ? projects.slice(0, 6)
+      : projects.filter((p) => p.status === activeFilter).slice(0, 6)
 
   return (
     <section id="projects" className="px-4 sm:px-6 py-20 sm:py-28">
@@ -154,119 +48,7 @@ export function ProjectsGrid() {
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project) => (
-            <article
-              key={project.id}
-              className={cn(
-                "group relative overflow-hidden rounded-xl border bg-card/20 backdrop-blur-sm p-6 sm:p-7 transition-all duration-400 active:scale-[0.99] hover-lift hover:border-primary/40 hover:bg-card/40",
-                "highlight" in project && project.highlight
-                  ? "sm:col-span-2 lg:col-span-2 border-primary/30 bg-gradient-to-br from-primary/5 via-card/30 to-primary/5"
-                  : "border-border/40",
-                project.featured && !("highlight" in project && project.highlight) && "sm:col-span-2 lg:col-span-1",
-              )}
-            >
-              {"highlight" in project && project.highlight && (
-                <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-primary/40 bg-primary/15 px-3.5 py-1.5 animate-pulse-glow">
-                  <Sparkles className="h-3.5 w-3.5 text-primary" />
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-primary font-medium">
-                    Featured
-                  </span>
-                </div>
-              )}
-
-              {/* Status indicator */}
-              <div
-                className={cn(
-                  "absolute right-5 top-5 flex items-center gap-2.5",
-                  "highlight" in project && project.highlight && "top-5",
-                )}
-              >
-                <span
-                  className={cn(
-                    "h-2.5 w-2.5 rounded-full transition-shadow duration-300",
-                    project.status === "shipped" && "bg-primary shadow-sm shadow-primary/50",
-                    project.status === "in-progress" && "bg-yellow-500 animate-pulse shadow-sm shadow-yellow-500/50",
-                    project.status === "archived" && "bg-muted-foreground",
-                  )}
-                />
-                <span className="font-mono text-xs text-muted-foreground">{project.status}</span>
-              </div>
-
-              <div
-                className={cn(
-                  "mb-5 font-mono text-xs text-muted-foreground",
-                  "highlight" in project && project.highlight && "mt-10",
-                )}
-              >
-                {project.year}
-              </div>
-
-              <h3
-                className={cn(
-                  "mb-3 font-bold tracking-tight transition-all duration-300 group-hover:text-gradient",
-                  "highlight" in project && project.highlight ? "text-xl sm:text-2xl" : "text-lg sm:text-xl",
-                )}
-              >
-                {project.title}
-              </h3>
-
-              <p
-                className={cn(
-                  "mb-5 text-sm leading-relaxed text-muted-foreground",
-                  "highlight" in project && project.highlight ? "line-clamp-3" : "line-clamp-2",
-                )}
-              >
-                {project.description}
-              </p>
-
-              <div className="mb-5 flex items-center gap-5 font-mono text-xs text-muted-foreground">
-                <span className="flex items-center gap-1.5 transition-colors group-hover:text-yellow-500">
-                  <Star className="h-3.5 w-3.5" />
-                  {project.stars}
-                </span>
-                <span className="flex items-center gap-1.5 transition-colors group-hover:text-foreground">
-                  <GitFork className="h-3.5 w-3.5" />
-                  {project.forks}
-                </span>
-              </div>
-
-              <div className="mb-5 flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-md border border-border/80 bg-secondary/60 px-2.5 py-1 font-mono text-xs text-secondary-foreground transition-colors hover:border-primary/50 hover:bg-primary/10"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-4">
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-all duration-300 group/link"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <Github className="h-4 w-4 transition-transform group-hover/link:scale-110" />
-                  <span className="underline-animate">source</span>
-                </a>
-                {project.homepage && (
-                  <a
-                    href={project.homepage}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 font-mono text-xs text-primary hover:text-foreground transition-all duration-300 group/link"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <ExternalLink className="h-4 w-4 transition-transform group-hover/link:scale-110 group-hover/link:rotate-12" />
-                    <span className="underline-animate">live</span>
-                  </a>
-                )}
-              </div>
-
-              <div className="absolute bottom-0 left-0 h-1 w-0 bg-gradient-to-r from-primary via-primary/80 to-transparent transition-all duration-500 group-hover:w-full" />
-            </article>
+            <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
 
@@ -281,5 +63,122 @@ export function ProjectsGrid() {
         </div>
       </div>
     </section>
+  )
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  return (
+    <article
+      className={cn(
+        "group relative overflow-hidden rounded-xl border bg-card/20 backdrop-blur-sm p-6 sm:p-7 transition-all duration-400 active:scale-[0.99] hover-lift hover:border-primary/40 hover:bg-card/40",
+        project.highlight
+          ? "sm:col-span-2 lg:col-span-2 border-primary/30 bg-gradient-to-br from-primary/5 via-card/30 to-primary/5"
+          : "border-border/40",
+        project.featured && !project.highlight && "sm:col-span-2 lg:col-span-1",
+      )}
+    >
+      {project.highlight && (
+        <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-primary/40 bg-primary/15 px-3.5 py-1.5 animate-pulse-glow">
+          <Sparkles className="h-3.5 w-3.5 text-primary" />
+          <span className="font-mono text-[10px] uppercase tracking-wider text-primary font-medium">
+            Featured
+          </span>
+        </div>
+      )}
+
+      {/* Status indicator */}
+      <div
+        className={cn(
+          "absolute right-5 top-5 flex items-center gap-2.5",
+          project.highlight && "top-5",
+        )}
+      >
+        <span
+          className={cn(
+            "h-2.5 w-2.5 rounded-full transition-shadow duration-300",
+            project.status === "shipped" && "bg-primary shadow-sm shadow-primary/50",
+            project.status === "in-progress" && "bg-yellow-500 animate-pulse shadow-sm shadow-yellow-500/50",
+            project.status === "archived" && "bg-muted-foreground",
+          )}
+        />
+        <span className="font-mono text-xs text-muted-foreground">{project.status}</span>
+      </div>
+
+      <div
+        className={cn(
+          "mb-5 font-mono text-xs text-muted-foreground",
+          project.highlight && "mt-10",
+        )}
+      >
+        {project.year}
+      </div>
+
+      <h3
+        className={cn(
+          "mb-3 font-bold tracking-tight transition-all duration-300 group-hover:text-gradient",
+          project.highlight ? "text-xl sm:text-2xl" : "text-lg sm:text-xl",
+        )}
+      >
+        {project.title}
+      </h3>
+
+      <p
+        className={cn(
+          "mb-5 text-sm leading-relaxed text-muted-foreground",
+          project.highlight ? "line-clamp-3" : "line-clamp-2",
+        )}
+      >
+        {project.description}
+      </p>
+
+      <div className="mb-5 flex items-center gap-5 font-mono text-xs text-muted-foreground">
+        <span className="flex items-center gap-1.5 transition-colors group-hover:text-yellow-500">
+          <Star className="h-3.5 w-3.5" />
+          {project.stars ?? 0}
+        </span>
+        <span className="flex items-center gap-1.5 transition-colors group-hover:text-foreground">
+          <GitFork className="h-3.5 w-3.5" />
+          {project.forks ?? 0}
+        </span>
+      </div>
+
+      <div className="mb-5 flex flex-wrap gap-2">
+        {project.tags.map((tag) => (
+          <span
+            key={tag}
+            className="rounded-md border border-border/80 bg-secondary/60 px-2.5 py-1 font-mono text-xs text-secondary-foreground transition-colors hover:border-primary/50 hover:bg-primary/10"
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
+
+      <div className="flex items-center gap-4">
+        <a
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-all duration-300 group/link"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <Github className="h-4 w-4 transition-transform group-hover/link:scale-110" />
+          <span className="underline-animate">source</span>
+        </a>
+        {project.homepage && (
+          <a
+            href={project.homepage}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 font-mono text-xs text-primary hover:text-foreground transition-all duration-300 group/link"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <ExternalLink className="h-4 w-4 transition-transform group-hover/link:scale-110 group-hover/link:rotate-12" />
+            <span className="underline-animate">live</span>
+          </a>
+        )}
+      </div>
+
+      <div className="absolute bottom-0 left-0 h-1 w-0 bg-gradient-to-r from-primary via-primary/80 to-transparent transition-all duration-500 group-hover:w-full" />
+    </article>
   )
 }
