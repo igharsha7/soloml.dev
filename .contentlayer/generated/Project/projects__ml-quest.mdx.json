@@ -1,0 +1,33 @@
+{
+  "title": "ML Quest",
+  "description": "A gamified learning platform with multi-level challenges where players interact with ML models like stock predictors. Features riddles, information cards, and progressive difficulty across stages.",
+  "tags": [
+    "Gamification",
+    "Machine Learning",
+    "Education",
+    "React",
+    "Interactive"
+  ],
+  "status": "in-progress",
+  "year": "2025",
+  "stars": 0,
+  "forks": 0,
+  "url": "",
+  "featured": false,
+  "highlight": false,
+  "order": 9,
+  "body": {
+    "raw": "\n## Overview\n\nML Quest transforms machine learning education into an engaging game. Players progress through levels by solving ML-related riddles and interacting with trained models.\n\n### Planned Features\n\n- **Game Mode**: 5+ stages of progressive difficulty\n- **Explore Mode**: Free-form interaction with various ML models\n- **Interactive ML Models**: Play with stock predictors, image classifiers, and more\n- **Riddle Challenges**: Solve puzzles that teach ML concepts\n- **Information Cards**: Learn about each model before interacting with it\n- **Progress Tracking**: Track your journey through the ML learning path\n",
+    "code": "var Component=(()=>{var g=Object.create;var s=Object.defineProperty;var u=Object.getOwnPropertyDescriptor;var m=Object.getOwnPropertyNames;var f=Object.getPrototypeOf,p=Object.prototype.hasOwnProperty;var M=(n,e)=>()=>(e||n((e={exports:{}}).exports,e),e.exports),v=(n,e)=>{for(var t in e)s(n,t,{get:e[t],enumerable:!0})},o=(n,e,t,a)=>{if(e&&typeof e==\"object\"||typeof e==\"function\")for(let i of m(e))!p.call(n,i)&&i!==t&&s(n,i,{get:()=>e[i],enumerable:!(a=u(e,i))||a.enumerable});return n};var L=(n,e,t)=>(t=n!=null?g(f(n)):{},o(e||!n||!n.__esModule?s(t,\"default\",{value:n,enumerable:!0}):t,n)),x=n=>o(s({},\"__esModule\",{value:!0}),n);var c=M((j,l)=>{l.exports=_jsx_runtime});var w={};v(w,{default:()=>h,frontmatter:()=>y});var r=L(c()),y={title:\"ML Quest\",description:\"A gamified learning platform with multi-level challenges where players interact with ML models like stock predictors. Features riddles, information cards, and progressive difficulty across stages.\",tags:[\"Gamification\",\"Machine Learning\",\"Education\",\"React\",\"Interactive\"],status:\"in-progress\",year:\"2025\",stars:0,forks:0,url:\"\",featured:!1,highlight:!1,order:9};function d(n){let e={h2:\"h2\",h3:\"h3\",li:\"li\",p:\"p\",strong:\"strong\",ul:\"ul\",...n.components};return(0,r.jsxs)(r.Fragment,{children:[(0,r.jsx)(e.h2,{children:\"Overview\"}),`\n`,(0,r.jsx)(e.p,{children:\"ML Quest transforms machine learning education into an engaging game. Players progress through levels by solving ML-related riddles and interacting with trained models.\"}),`\n`,(0,r.jsx)(e.h3,{children:\"Planned Features\"}),`\n`,(0,r.jsxs)(e.ul,{children:[`\n`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:\"Game Mode\"}),\": 5+ stages of progressive difficulty\"]}),`\n`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:\"Explore Mode\"}),\": Free-form interaction with various ML models\"]}),`\n`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:\"Interactive ML Models\"}),\": Play with stock predictors, image classifiers, and more\"]}),`\n`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:\"Riddle Challenges\"}),\": Solve puzzles that teach ML concepts\"]}),`\n`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:\"Information Cards\"}),\": Learn about each model before interacting with it\"]}),`\n`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:\"Progress Tracking\"}),\": Track your journey through the ML learning path\"]}),`\n`]})]})}function h(n={}){let{wrapper:e}=n.components||{};return e?(0,r.jsx)(e,{...n,children:(0,r.jsx)(d,{...n})}):d(n)}return x(w);})();\n;return Component;"
+  },
+  "_id": "projects/ml-quest.mdx",
+  "_raw": {
+    "sourceFilePath": "projects/ml-quest.mdx",
+    "sourceFileName": "ml-quest.mdx",
+    "sourceFileDir": "projects",
+    "contentType": "mdx",
+    "flattenedPath": "projects/ml-quest"
+  },
+  "type": "Project",
+  "slug": "ml-quest"
+}

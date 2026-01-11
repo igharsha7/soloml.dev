@@ -7,61 +7,61 @@ import { Github, ExternalLink, Clock, GitBranch, Activity } from "lucide-react"
 const wipItems = [
   {
     id: 1,
-    name: "next16-docker-tw4-starter",
-    description: "Next.js 16 starter with App Router, Tailwind v4, Next-Auth v5, and Docker",
-    progress: 85,
-    lastUpdated: "Dec 2024",
-    url: "https://github.com/ehsanghaffar/next16-docker-tw4-starter",
+    name: "Image-analyser-using-AWS-Rekognition",
+    description: "AWS Rekognition image analysis with Google Drive integration and S3 storage",
+    progress: 90,
+    lastUpdated: "Oct 2025",
+    url: "https://github.com/igharsha7/Image-analyser-using-AWS-Rekognition",
     branch: "main",
-    commits: 47,
+    commits: 15,
   },
   {
     id: 2,
-    name: "handbuilt-linux",
-    description: "Minimal Linux distro from scratch with BusyBox and Syslinux bootloader",
-    progress: 60,
-    lastUpdated: "Nov 2025",
-    url: "https://github.com/ehsanghaffar/handbuilt-linux",
-    branch: "develop",
-    commits: 32,
+    name: "WebUIDetection",
+    description: "YOLO model that detects Web UI elements like buttons, inputs, and checkboxes",
+    progress: 85,
+    lastUpdated: "Jun 2025",
+    url: "https://github.com/igharsha7/WebUIDetection",
+    branch: "main",
+    commits: 12,
   },
   {
     id: 3,
-    name: "einbiogpt",
-    description: "AI-powered social media bio generator with MCP integration",
-    progress: 90,
-    lastUpdated: "Apr 2025",
-    url: "https://github.com/ehsanghaffar/einbiogpt",
-    branch: "main",
-    commits: 89,
+    name: "qa-gremlin",
+    description: "CI/CD chaos engineering testing tool using LangGraph and LLMs",
+    progress: 35,
+    lastUpdated: "Jan 2026",
+    url: "",
+    branch: "develop",
+    commits: 8,
   },
   {
     id: 4,
-    name: "llm-practice",
-    description: "Self-hosted chatbot API with RAG and MCP protocol support",
-    progress: 75,
-    lastUpdated: "Apr 2025",
-    url: "https://github.com/ehsanghaffar/llm-practice",
-    branch: "feature/mcp",
-    commits: 56,
+    name: "ml-sandbox",
+    description: "Natural language ML platform - describe problems, auto-find datasets, train models",
+    progress: 25,
+    lastUpdated: "Jan 2026",
+    url: "",
+    branch: "main",
+    commits: 5,
   },
   {
     id: 5,
-    name: "einui",
-    description: "Liquid Glass UI components library built on Tailwind and shadcn/ui",
-    progress: 45,
-    lastUpdated: "Dec 2024",
-    url: "https://github.com/ehsanghaffar/einui",
+    name: "ml-quest",
+    description: "Gamified ML learning platform with multi-level challenges and interactive models",
+    progress: 15,
+    lastUpdated: "Jan 2026",
+    url: "",
     branch: "main",
-    commits: 28,
+    commits: 3,
   },
 ]
 
 const recentActivity = [
-  { type: "commit", project: "einui", message: "Add new Button variants", time: "2 hours ago" },
-  { type: "branch", project: "llm-practice", message: "Created feature/mcp branch", time: "5 hours ago" },
-  { type: "commit", project: "einbiogpt", message: "Implement MCP protocol handlers", time: "1 day ago" },
-  { type: "commit", project: "handbuilt-linux", message: "Update kernel config", time: "2 days ago" },
+  { type: "commit", project: "Image-analyser", message: "Add S3 integration for image storage", time: "2 hours ago" },
+  { type: "branch", project: "qa-gremlin", message: "Created develop branch", time: "5 hours ago" },
+  { type: "commit", project: "WebUIDetection", message: "Improve YOLO model accuracy", time: "1 day ago" },
+  { type: "commit", project: "ml-sandbox", message: "Initial project setup", time: "2 days ago" },
 ]
 
 export function WorkbenchPageContent() {
@@ -103,7 +103,7 @@ export function WorkbenchPageContent() {
                   <div className="h-3 w-3 rounded-full bg-yellow-500/60 transition-colors hover:bg-yellow-500 cursor-pointer" />
                   <div className="h-3 w-3 rounded-full bg-primary/60 transition-colors hover:bg-primary cursor-pointer" />
                 </div>
-                <span className="ml-4 font-mono text-xs text-muted-foreground truncate">~/ehsanghaffar/active</span>
+                <span className="ml-4 font-mono text-xs text-muted-foreground truncate">~/igharsha7/active</span>
                 <div className="ml-auto flex items-center gap-2 text-muted-foreground">
                   <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
                   <span className="font-mono text-xs">live</span>

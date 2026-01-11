@@ -1,15 +1,15 @@
 import { ProjectsPageContent } from "@/components/public/projects/projects-page-content";
 import type { Metadata } from "next";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://eindev.ir';
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://soloML.dev';
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Explore open source projects, experiments, and tools. From web applications to systems programming, dive into the code.",
-  keywords: ["open source", "projects", "web development", "systems programming", "experiments"],
+  description: "Explore AI/ML experiments, web applications, and tools. From machine learning models to full-stack applications.",
+  keywords: ["projects", "AI", "machine learning", "web development", "experiments", "portfolio"],
   openGraph: {
-    title: "Projects — EINCODE",
-    description: "Explore open source projects, experiments, and tools.",
+    title: "Projects — soloML",
+    description: "Explore AI/ML experiments, web applications, and tools.",
     url: `${baseUrl}/projects`,
     type: "website",
     images: [
@@ -17,14 +17,14 @@ export const metadata: Metadata = {
         url: `${baseUrl}/og-image-projects.png`,
         width: 1200,
         height: 630,
-        alt: "EINCODE Projects",
+        alt: "soloML Projects",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Projects — EINCODE",
-    description: "Explore open source projects, experiments, and tools.",
+    title: "Projects — soloML",
+    description: "Explore AI/ML experiments, web applications, and tools.",
     images: [`${baseUrl}/og-image-projects.png`],
   },
   alternates: {

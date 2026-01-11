@@ -1,10 +1,17 @@
-import { Github, Twitter, Linkedin, Mail, ExternalLink, Heart } from "lucide-react"
+import { Github, Linkedin, Mail, ExternalLink, Heart } from "lucide-react"
+
+// Custom X (Twitter) icon since Lucide doesn't have it
+const XIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="currentColor">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+)
 
 const socialLinks = [
-  { label: "GitHub", href: "https://github.com/ehsanghaffar", handle: "@ehsanghaffar", icon: Github },
-  { label: "Twitter", href: "https://twitter.com/ehsanghaffar", handle: "@ehsanghaffar", icon: Twitter },
-  { label: "LinkedIn", href: "https://linkedin.com/in/ehsanghaffar", handle: "/in/ehsanghaffar", icon: Linkedin },
-  { label: "Email", href: "mailto:hello@ehsanghaffar.dev", handle: "hello@ehsanghaffar.dev", icon: Mail },
+  { label: "GitHub", href: "https://github.com/igharsha7", handle: "@igharsha7", icon: Github },
+  { label: "X", href: "https://x.com/LUCIFER007YT", handle: "@LUCIFER007YT", icon: XIcon },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/igharsha7/", handle: "igharsha7", icon: Linkedin },
+  { label: "Email", href: "mailto:05harsha16@gmail.com", handle: "05harsha16@gmail.com", icon: Mail },
 ]
 
 export function Footer() {
@@ -30,7 +37,7 @@ export function Footer() {
 
             <div className="pt-2">
               <a
-                href="mailto:hello@ehsanghaffar.dev"
+                href="mailto:05harsha16@gmail.com"
                 className="group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-xl border border-primary bg-primary/10 px-8 py-4 sm:py-4 font-mono text-sm text-primary transition-all duration-500 hover:text-primary-foreground active:scale-[0.98] w-full sm:w-auto"
               >
                 <span className="relative z-10">send a signal</span>

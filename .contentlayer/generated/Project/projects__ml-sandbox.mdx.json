@@ -1,0 +1,34 @@
+{
+  "title": "ML Sandbox",
+  "description": "A beginner-friendly ML platform where users describe problems in natural language. The system automatically finds suitable datasets from Kaggle, selects and trains ML models locally, then generates comprehensive reports explaining the entire process.",
+  "tags": [
+    "Python",
+    "Machine Learning",
+    "NLP",
+    "Kaggle API",
+    "Education",
+    "AutoML"
+  ],
+  "status": "in-progress",
+  "year": "2025",
+  "stars": 0,
+  "forks": 0,
+  "url": "",
+  "featured": true,
+  "highlight": false,
+  "order": 4,
+  "body": {
+    "raw": "\n## Overview\n\nML Sandbox democratizes machine learning by allowing beginners and educators to train models without writing code. Simply describe your problem in plain English, and the platform handles the rest.\n\n### Planned Features\n\n- **Natural Language Input**: Describe your ML problem in plain text\n- **Smart Dataset Discovery**: Automatically finds relevant datasets from Kaggle and other sources\n- **Model Selection**: AI-powered selection of the most suitable ML model for the task\n- **Local Training**: Trains models on user's system for privacy and learning\n- **Educational Reports**: Detailed explanations of:\n  - Why this model was chosen\n  - How the model works\n  - Dataset statistics and source\n  - Training metrics and performance analysis\n",
+    "code": "var Component=(()=>{var u=Object.create;var s=Object.defineProperty;var g=Object.getOwnPropertyDescriptor;var m=Object.getOwnPropertyNames;var p=Object.getPrototypeOf,f=Object.prototype.hasOwnProperty;var y=(r,e)=>()=>(e||r((e={exports:{}}).exports,e),e.exports),x=(r,e)=>{for(var t in e)s(r,t,{get:e[t],enumerable:!0})},l=(r,e,t,a)=>{if(e&&typeof e==\"object\"||typeof e==\"function\")for(let i of m(e))!f.call(r,i)&&i!==t&&s(r,i,{get:()=>e[i],enumerable:!(a=g(e,i))||a.enumerable});return r};var b=(r,e,t)=>(t=r!=null?u(p(r)):{},l(e||!r||!r.__esModule?s(t,\"default\",{value:r,enumerable:!0}):t,r)),L=r=>l(s({},\"__esModule\",{value:!0}),r);var c=y((_,o)=>{o.exports=_jsx_runtime});var w={};x(w,{default:()=>h,frontmatter:()=>M});var n=b(c()),M={title:\"ML Sandbox\",description:\"A beginner-friendly ML platform where users describe problems in natural language. The system automatically finds suitable datasets from Kaggle, selects and trains ML models locally, then generates comprehensive reports explaining the entire process.\",tags:[\"Python\",\"Machine Learning\",\"NLP\",\"Kaggle API\",\"Education\",\"AutoML\"],status:\"in-progress\",year:\"2025\",stars:0,forks:0,url:\"\",featured:!0,highlight:!1,order:4};function d(r){let e={h2:\"h2\",h3:\"h3\",li:\"li\",p:\"p\",strong:\"strong\",ul:\"ul\",...r.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)(e.h2,{children:\"Overview\"}),`\n`,(0,n.jsx)(e.p,{children:\"ML Sandbox democratizes machine learning by allowing beginners and educators to train models without writing code. Simply describe your problem in plain English, and the platform handles the rest.\"}),`\n`,(0,n.jsx)(e.h3,{children:\"Planned Features\"}),`\n`,(0,n.jsxs)(e.ul,{children:[`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"Natural Language Input\"}),\": Describe your ML problem in plain text\"]}),`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"Smart Dataset Discovery\"}),\": Automatically finds relevant datasets from Kaggle and other sources\"]}),`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"Model Selection\"}),\": AI-powered selection of the most suitable ML model for the task\"]}),`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"Local Training\"}),\": Trains models on user's system for privacy and learning\"]}),`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"Educational Reports\"}),\": Detailed explanations of:\",`\n`,(0,n.jsxs)(e.ul,{children:[`\n`,(0,n.jsx)(e.li,{children:\"Why this model was chosen\"}),`\n`,(0,n.jsx)(e.li,{children:\"How the model works\"}),`\n`,(0,n.jsx)(e.li,{children:\"Dataset statistics and source\"}),`\n`,(0,n.jsx)(e.li,{children:\"Training metrics and performance analysis\"}),`\n`]}),`\n`]}),`\n`]})]})}function h(r={}){let{wrapper:e}=r.components||{};return e?(0,n.jsx)(e,{...r,children:(0,n.jsx)(d,{...r})}):d(r)}return L(w);})();\n;return Component;"
+  },
+  "_id": "projects/ml-sandbox.mdx",
+  "_raw": {
+    "sourceFilePath": "projects/ml-sandbox.mdx",
+    "sourceFileName": "ml-sandbox.mdx",
+    "sourceFileDir": "projects",
+    "contentType": "mdx",
+    "flattenedPath": "projects/ml-sandbox"
+  },
+  "type": "Project",
+  "slug": "ml-sandbox"
+}

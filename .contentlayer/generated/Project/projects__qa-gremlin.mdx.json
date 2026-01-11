@@ -1,0 +1,34 @@
+{
+  "title": "QA Gremlin",
+  "description": "A CI/CD and CLI tool that performs chaos engineering tests on websites. Uses LangGraph and LLMs to simulate real-world chaos scenarios and analyze how applications respond under stress.",
+  "tags": [
+    "Python",
+    "LangGraph",
+    "LLMs",
+    "Chaos Engineering",
+    "CI/CD",
+    "Testing"
+  ],
+  "status": "in-progress",
+  "year": "2025",
+  "stars": 0,
+  "forks": 0,
+  "url": "",
+  "featured": true,
+  "highlight": false,
+  "order": 2,
+  "body": {
+    "raw": "\n## Overview\n\nQA Gremlin is a chaos engineering tool designed to test website resilience by injecting controlled chaos into web applications. It leverages LangGraph for intelligent test orchestration and LLMs for analyzing and generating chaos scenarios.\n\n### Planned Features\n\n- **Chaos Injection**: Simulates network failures, latency, and unexpected user behavior\n- **LLM-Powered Analysis**: Uses AI to understand application responses and suggest improvements\n- **CI/CD Integration**: Seamlessly integrates into existing pipelines\n- **CLI Interface**: Easy-to-use command-line tool for developers\n- **Comprehensive Reports**: Detailed analysis of how systems handle chaos\n",
+    "code": "var Component=(()=>{var g=Object.create;var i=Object.defineProperty;var p=Object.getOwnPropertyDescriptor;var u=Object.getOwnPropertyNames;var m=Object.getPrototypeOf,f=Object.prototype.hasOwnProperty;var L=(n,e)=>()=>(e||n((e={exports:{}}).exports,e),e.exports),C=(n,e)=>{for(var t in e)i(n,t,{get:e[t],enumerable:!0})},a=(n,e,t,o)=>{if(e&&typeof e==\"object\"||typeof e==\"function\")for(let r of u(e))!f.call(n,r)&&r!==t&&i(n,r,{get:()=>e[r],enumerable:!(o=p(e,r))||o.enumerable});return n};var y=(n,e,t)=>(t=n!=null?g(m(n)):{},a(e||!n||!n.__esModule?i(t,\"default\",{value:n,enumerable:!0}):t,n)),x=n=>a(i({},\"__esModule\",{value:!0}),n);var c=L((v,l)=>{l.exports=_jsx_runtime});var I={};C(I,{default:()=>d,frontmatter:()=>w});var s=y(c()),w={title:\"QA Gremlin\",description:\"A CI/CD and CLI tool that performs chaos engineering tests on websites. Uses LangGraph and LLMs to simulate real-world chaos scenarios and analyze how applications respond under stress.\",tags:[\"Python\",\"LangGraph\",\"LLMs\",\"Chaos Engineering\",\"CI/CD\",\"Testing\"],status:\"in-progress\",year:\"2025\",stars:0,forks:0,url:\"\",featured:!0,highlight:!1,order:2};function h(n){let e={h2:\"h2\",h3:\"h3\",li:\"li\",p:\"p\",strong:\"strong\",ul:\"ul\",...n.components};return(0,s.jsxs)(s.Fragment,{children:[(0,s.jsx)(e.h2,{children:\"Overview\"}),`\n`,(0,s.jsx)(e.p,{children:\"QA Gremlin is a chaos engineering tool designed to test website resilience by injecting controlled chaos into web applications. It leverages LangGraph for intelligent test orchestration and LLMs for analyzing and generating chaos scenarios.\"}),`\n`,(0,s.jsx)(e.h3,{children:\"Planned Features\"}),`\n`,(0,s.jsxs)(e.ul,{children:[`\n`,(0,s.jsxs)(e.li,{children:[(0,s.jsx)(e.strong,{children:\"Chaos Injection\"}),\": Simulates network failures, latency, and unexpected user behavior\"]}),`\n`,(0,s.jsxs)(e.li,{children:[(0,s.jsx)(e.strong,{children:\"LLM-Powered Analysis\"}),\": Uses AI to understand application responses and suggest improvements\"]}),`\n`,(0,s.jsxs)(e.li,{children:[(0,s.jsx)(e.strong,{children:\"CI/CD Integration\"}),\": Seamlessly integrates into existing pipelines\"]}),`\n`,(0,s.jsxs)(e.li,{children:[(0,s.jsx)(e.strong,{children:\"CLI Interface\"}),\": Easy-to-use command-line tool for developers\"]}),`\n`,(0,s.jsxs)(e.li,{children:[(0,s.jsx)(e.strong,{children:\"Comprehensive Reports\"}),\": Detailed analysis of how systems handle chaos\"]}),`\n`]})]})}function d(n={}){let{wrapper:e}=n.components||{};return e?(0,s.jsx)(e,{...n,children:(0,s.jsx)(h,{...n})}):h(n)}return x(I);})();\n;return Component;"
+  },
+  "_id": "projects/qa-gremlin.mdx",
+  "_raw": {
+    "sourceFilePath": "projects/qa-gremlin.mdx",
+    "sourceFileName": "qa-gremlin.mdx",
+    "sourceFileDir": "projects",
+    "contentType": "mdx",
+    "flattenedPath": "projects/qa-gremlin"
+  },
+  "type": "Project",
+  "slug": "qa-gremlin"
+}

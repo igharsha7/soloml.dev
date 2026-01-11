@@ -5,6 +5,9 @@ import projects__handwrittenCharacterGeneratorMdx from './projects__handwritten-
 import projects__handwrittenDigitRecognitionMdx from './projects__handwritten-digit-recognition.mdx.json' with { type: 'json' }
 import projects__imageAnalyserRekognitionMdx from './projects__image-analyser-rekognition.mdx.json' with { type: 'json' }
 import projects__lostAndFoundMdx from './projects__lost-and-found.mdx.json' with { type: 'json' }
+import projects__mlQuestMdx from './projects__ml-quest.mdx.json' with { type: 'json' }
+import projects__mlSandboxMdx from './projects__ml-sandbox.mdx.json' with { type: 'json' }
+import projects__qaGremlinMdx from './projects__qa-gremlin.mdx.json' with { type: 'json' }
 import projects__webUiDetectionMdx from './projects__web-ui-detection.mdx.json' with { type: 'json' }
 
-export const allProjects = [projects__handGestureRecognitionMdx, projects__handwrittenCharacterGeneratorMdx, projects__handwrittenDigitRecognitionMdx, projects__imageAnalyserRekognitionMdx, projects__lostAndFoundMdx, projects__webUiDetectionMdx]
+export const allProjects = [projects__handGestureRecognitionMdx, projects__handwrittenCharacterGeneratorMdx, projects__handwrittenDigitRecognitionMdx, projects__imageAnalyserRekognitionMdx, projects__lostAndFoundMdx, projects__mlQuestMdx, projects__mlSandboxMdx, projects__qaGremlinMdx, projects__webUiDetectionMdx]
