@@ -29,7 +29,7 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://soloml.dev"),
   title: {
-    default: "soloML — Harshavardhan's Digital Workspace",
+    default: "soloML — Portfolio",
     template: "%s | soloML",
   },
   description:
@@ -76,21 +76,8 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [
-      {
-        url: "/icon-light-32x32.png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/icon-dark-32x32.png",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/icon.svg",
-        type: "image/svg+xml",
-      },
-    ],
-    apple: "/apple-icon.png",
+    icon: "/images/memoji.png",
+    apple: "/images/memoji.png",
   },
   manifest: "/site.webmanifest",
 }

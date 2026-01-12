@@ -1,10 +1,28 @@
 import { Suspense } from 'react'
 import { getLearningEntries } from '@/sanity/lib/client'
 import LearningLogContent from '@/components/public/learning/learning-log-content'
+import type { Metadata } from 'next'
 
-export const metadata = {
-  title: 'Learning Log | soloML',
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://soloml.dev'
+
+export const metadata: Metadata = {
+  title: 'Learning Log',
   description: "Follow Harshavardhan's learning journey - an append-only log of new skills, technologies, and insights in AI/ML, web development, and more.",
+  keywords: ['learning', 'AI/ML', 'web development', 'programming', 'technology', 'skills', 'blog'],
+  openGraph: {
+    title: 'Learning Log — soloML',
+    description: "Follow Harshavardhan's learning journey - insights in AI/ML, web development, and more.",
+    url: `${baseUrl}/learning`,
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Learning Log — soloML',
+    description: "Follow Harshavardhan's learning journey in AI/ML and web development.",
+  },
+  alternates: {
+    canonical: `${baseUrl}/learning`,
+  },
 }
 
 // Revalidate every hour (or use on-demand with Sanity webhook)

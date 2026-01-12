@@ -1,3 +1,5 @@
+"use client"
+
 import { Github, Linkedin, Mail, ExternalLink, Heart } from "lucide-react"
 
 // Custom X (Twitter) icon since Lucide doesn't have it
@@ -42,7 +44,7 @@ export function Footer() {
               >
                 <span className="relative z-10">send a signal</span>
                 <span className="relative z-10 transition-transform duration-300 group-hover:translate-x-1">→</span>
-                <span className="absolute inset-0 -translate-x-full bg-primary transition-transform duration-500 group-hover:translate-x-0" />
+                <span className="absolute inset-0 -translate-x-full bg-primary transition-transform duration-500 group-hover:translate-x-0 pointer-events-none" />
               </a>
             </div>
           </div>

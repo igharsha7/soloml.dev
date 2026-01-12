@@ -86,7 +86,7 @@ export function HeroSection() {
             </div>
 
             <p className="max-w-lg text-base sm:text-lg leading-relaxed text-muted-foreground animate-fade-in-up stagger-2">
-              Welcome to my digital workspace where AI meets infrastructure. I build intelligent systems, architect
+              Welcome to my portfolio where AI meets infrastructure. I build intelligent systems, architect
               cloud solutions, explore decentralized technologies, and craft full-stack applications. This is where
               ideas transform into reality, one line of code at a time.
             </p>
@@ -185,7 +185,7 @@ export function HeroSection() {
               style={{ y: y5 }}
               className="absolute -bottom-8 sm:-bottom-12 -left-2 sm:-left-6 rounded-lg border border-border bg-card glass px-3 sm:px-4 py-1.5 font-mono text-[11px] sm:text-xs text-muted-foreground animate-float"
             >
-              Dec. 2025
+              Jan. 2026
             </motion.div>
 
             <motion.div

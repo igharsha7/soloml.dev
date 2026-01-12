@@ -1210,23 +1210,26 @@ export function Terminal({ hideHeader = false }: TerminalProps) {
       
       const handleKey = (e: KeyboardEvent) => {
         const state = gameStateRef.current
-        if (state.gameOver) return
+        
+        // Always prevent default for arrow keys and escape when snake game is active
+        if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Escape"].includes(e.key)) {
+          e.preventDefault()
+          e.stopPropagation()
+        }
+        
+        if (state.gameOver && e.key !== "Escape") return
         
         switch (e.key) {
           case "ArrowUp":
-            e.preventDefault()
             if (state.dy !== 1) { state.dx = 0; state.dy = -1; startedRef.current = true }
             break
           case "ArrowDown":
-            e.preventDefault()
             if (state.dy !== -1) { state.dx = 0; state.dy = 1; startedRef.current = true }
             break
           case "ArrowLeft":
-            e.preventDefault()
             if (state.dx !== 1) { state.dx = -1; state.dy = 0; startedRef.current = true }
             break
           case "ArrowRight":
-            e.preventDefault()
             if (state.dx !== -1) { state.dx = 1; state.dy = 0; startedRef.current = true }
             break
           case "Escape":
@@ -1235,7 +1238,7 @@ export function Terminal({ hideHeader = false }: TerminalProps) {
         }
       }
       
-      window.addEventListener("keydown", handleKey)
+      window.addEventListener("keydown", handleKey, { capture: true })
       
       const gameLoop = setInterval(() => {
         moveSnake()
@@ -1246,7 +1249,7 @@ export function Terminal({ hideHeader = false }: TerminalProps) {
       
       return () => {
         clearInterval(gameLoop)
-        window.removeEventListener("keydown", handleKey)
+        window.removeEventListener("keydown", handleKey, { capture: true })
       }
     }, []) // Empty deps - game runs once until unmount
     
