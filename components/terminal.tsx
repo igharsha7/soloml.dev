@@ -102,6 +102,7 @@ SOLOML TERMINAL v1.0 - Available Commands
  about            contact           temps           gg
  neofetch         github            fps
                   stack
+                  learning
 
 [AI/ML]          [NAVIGATION]      [EASTER EGGS]
  train            home              Try: sudo, hack, vim,
@@ -205,6 +206,28 @@ View all: https://github.com/igharsha7
     type: "output",
   }),
 
+  learning: () => ({
+    output: `
+LEARNING LOG
+============
+
+An append-only chronicle of my learning journey.
+Updated every 2 days with new skills, technologies,
+and insights.
+
+Categories:
+  [AI/ML]       - LLMs, RAG, Multi-Agent Systems
+  [Web Dev]     - React, Next.js, TypeScript
+  [DevOps]      - Docker, K8s, Cloud
+  [System Design] - Architecture, Scaling
+
+Opening learning log...
+> /learning
+`,
+    type: "output",
+    action: () => window.location.href = "/learning",
+  }),
+
   resume: () => ({
     output: `
 Resume
@@ -289,8 +312,25 @@ PC BUILD SPECS
 
   rgb: (args, state) => ({
     output: state.rgbMode 
-      ? "RGB Mode: DISABLED\nYour eyes thank you."
-      : "RGB Mode: ENABLED\n+500% FPS (not really)",
+      ? `
+RGB Mode: DISABLED
+------------------
+Your eyes thank you.
+Power consumption: -500W
+Gamer cred: Lost
+`
+      : `
+RGB Mode: ENABLED
+-----------------
+ R  G  B    R  G  B    R  G  B
+[#][#][#]  [#][#][#]  [#][#][#]
+
++500% FPS (not really)
++1000 Gamer Points
+RTX 4060 Ti is now GAMING
+
+WARNING: May cause seizures of joy
+`,
     type: "output",
     toggleRgb: true,
   }),
@@ -471,20 +511,9 @@ But you can never leave...
   }),
 
   vim: () => ({
-    output: `
-You've opened Vim.
-
-You're stuck here forever now.
-Press Ctrl+C frantically. It won't help.
-
-(Just kidding. Type 'clear' to continue)
-
-:q!
-:wq
-:x
-WHY WON'T YOU CLOSE
-`,
-    type: "output",
+    output: "vim",
+    type: "system",
+    animation: "vim",
   }),
 
   emacs: () => ({
@@ -598,6 +627,7 @@ Available Pages
 drwxr-xr-x  home/         - Main landing page
 drwxr-xr-x  introduction/ - About me & journey
 drwxr-xr-x  projects/     - Project showcase
+drwxr-xr-x  learning/     - Learning log
 drwxr-xr-x  ask/          - You are here!
 
 Use 'cd <page>' to navigate.
@@ -612,13 +642,15 @@ Use 'cd <page>' to navigate.
       introduction: "/introduction",
       intro: "/introduction",
       projects: "/projects",
+      learning: "/learning",
+      log: "/learning",
       ask: "/ask",
       "~": "/",
       "..": "/",
     }
     
     if (!page) {
-      return { output: "Usage: cd <page>\nTry: cd home, cd introduction, cd projects", type: "error" }
+      return { output: "Usage: cd <page>\nTry: cd home, cd introduction, cd projects, cd learning", type: "error" }
     }
     
     if (pages[page]) {
@@ -838,7 +870,46 @@ export function Terminal({ hideHeader = false }: TerminalProps) {
         content: "\nTraining complete! Model saved.\n" 
       }])
     } else if (animationType === "party") {
-      setLines(prev => [...prev, { type: "output", content: "\n*** PARTY TIME! ***\n" }])
+      const partyFrames = [
+        "*  *  *  *  *  *  *  *  *  *  *  *  *",
+        " *  *  *  *  *  *  *  *  *  *  *  * ",
+        "  *  *  *  *  *  *  *  *  *  *  *  *",
+      ]
+      const partyArt = `
+    *    *    *    PARTY TIME!    *    *    *
+       *         *         *         *
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |                                      |
+    |     <(^_^<)  (>^_^)>  <(^_^<)        |
+    |                                      |
+    |         Let's celebrate!             |
+    |                                      |
+    |    (>'.')>  <('.'<)  (>'.')>         |
+    |                                      |
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       *         *         *         *
+    *    *    *    *    *    *    *    *    *
+`
+      
+      setLines(prev => [...prev, { type: "ascii", content: partyArt }])
+      
+      // Animate confetti
+      for (let i = 0; i < 3; i++) {
+        for (const frame of partyFrames) {
+          setLines(prev => {
+            const newLines = [...prev]
+            if (newLines[newLines.length - 1]?.content.includes("*  *")) {
+              newLines[newLines.length - 1] = { type: "ascii", content: frame }
+            } else {
+              newLines.push({ type: "ascii", content: frame })
+            }
+            return newLines
+          })
+          await new Promise(r => setTimeout(r, 150))
+        }
+      }
+      
+      setLines(prev => [...prev, { type: "output", content: "\nThe party never stops! Type any command to continue.\n" }])
     } else if (animationType === "matrix") {
       const matrixChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*"
       setLines(prev => [...prev, { type: "output", content: "\nEntering the Matrix...\n" }])
@@ -853,6 +924,57 @@ export function Terminal({ hideHeader = false }: TerminalProps) {
       }
       
       setLines(prev => [...prev, { type: "output", content: "\nWake up, Neo...\n" }])
+    } else if (animationType === "vim") {
+      const vimLines = [
+        "~",
+        "~",
+        "~                    VIM - Vi IMproved",
+        "~",
+        "~                    version 9.0.1",
+        "~               by Bram Moolenaar et al.",
+        "~",
+        "~           You have entered the void.",
+        "~",
+        "~",
+      ]
+      
+      for (const line of vimLines) {
+        setLines(prev => [...prev, { type: "ascii", content: line }])
+        await new Promise(r => setTimeout(r, 50))
+      }
+      
+      await new Promise(r => setTimeout(r, 500))
+      
+      const escapeAttempts = [
+        ":q",
+        "E37: No write since last change (add ! to override)",
+        ":q!",
+        "E354: Invalid register name",
+        ":wq",
+        "E212: Can't open file for writing",
+        ":x",
+        "E32: No file name",
+        ":exit",
+        "E492: Not an editor command: exit",
+        "Ctrl+C",
+        "Type :qa! to abandon all changes and exit",
+        ":qa!",
+        "...",
+        "",
+        "Just kidding! You're free. This is a web terminal.",
+        "(But that's basically the real Vim experience)",
+      ]
+      
+      for (const attempt of escapeAttempts) {
+        if (attempt.startsWith(":") || attempt.startsWith("Ctrl")) {
+          setLines(prev => [...prev, { type: "input", content: `> ${attempt}` }])
+        } else if (attempt === "...") {
+          setLines(prev => [...prev, { type: "system", content: attempt }])
+        } else {
+          setLines(prev => [...prev, { type: "error", content: attempt }])
+        }
+        await new Promise(r => setTimeout(r, 400))
+      }
     } else if (animationType === "snake") {
       setShowSnake(true)
     }
@@ -954,6 +1076,33 @@ export function Terminal({ hideHeader = false }: TerminalProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null)
     const [gameOver, setGameOver] = useState(false)
     const [score, setScore] = useState(0)
+    const startedRef = useRef(false)
+    const [, forceUpdate] = useState(0)
+    
+    // Use refs to avoid stale closure issues
+    const gameStateRef = useRef({
+      snake: [{ x: 10, y: 10 }],
+      food: { x: 15, y: 15 },
+      dx: 0,
+      dy: 0,
+      score: 0,
+      gameOver: false,
+    })
+    
+    const resetGame = useCallback(() => {
+      gameStateRef.current = {
+        snake: [{ x: 10, y: 10 }],
+        food: { x: 15, y: 15 },
+        dx: 0,
+        dy: 0,
+        score: 0,
+        gameOver: false,
+      }
+      startedRef.current = false
+      setGameOver(false)
+      setScore(0)
+      forceUpdate(n => n + 1)
+    }, [])
     
     useEffect(() => {
       const canvas = canvasRef.current
@@ -964,85 +1113,134 @@ export function Terminal({ hideHeader = false }: TerminalProps) {
       
       const gridSize = 20
       const tileCount = 20
-      
-      let snake = [{ x: 10, y: 10 }]
-      let food = { x: 15, y: 15 }
-      let dx = 0
-      let dy = 0
-      let currentScore = 0
+      const state = gameStateRef.current
       
       const drawGame = () => {
         // Clear
         ctx.fillStyle = "#0a0a0f"
         ctx.fillRect(0, 0, canvas.width, canvas.height)
         
+        // Draw grid
+        ctx.strokeStyle = "#1a1a2e"
+        for (let i = 0; i <= tileCount; i++) {
+          ctx.beginPath()
+          ctx.moveTo(i * gridSize, 0)
+          ctx.lineTo(i * gridSize, canvas.height)
+          ctx.stroke()
+          ctx.beginPath()
+          ctx.moveTo(0, i * gridSize)
+          ctx.lineTo(canvas.width, i * gridSize)
+          ctx.stroke()
+        }
+        
         // Draw snake
-        ctx.fillStyle = "#ef4444"
-        snake.forEach((segment, i) => {
+        state.snake.forEach((segment, i) => {
           ctx.fillStyle = i === 0 ? "#ef4444" : "#dc2626"
-          ctx.fillRect(segment.x * gridSize, segment.y * gridSize, gridSize - 2, gridSize - 2)
+          ctx.fillRect(segment.x * gridSize + 1, segment.y * gridSize + 1, gridSize - 2, gridSize - 2)
         })
         
         // Draw food
         ctx.fillStyle = "#22c55e"
-        ctx.fillRect(food.x * gridSize, food.y * gridSize, gridSize - 2, gridSize - 2)
+        ctx.beginPath()
+        ctx.arc(
+          state.food.x * gridSize + gridSize / 2,
+          state.food.y * gridSize + gridSize / 2,
+          gridSize / 2 - 2,
+          0,
+          Math.PI * 2
+        )
+        ctx.fill()
         
         // Draw score
         ctx.fillStyle = "#fff"
-        ctx.font = "16px monospace"
-        ctx.fillText(`Score: ${currentScore}`, 10, 20)
+        ctx.font = "bold 16px monospace"
+        ctx.fillText(`Score: ${state.score}`, 10, 25)
+        
+        // Draw start message if not started
+        if (!startedRef.current && !gameStateRef.current.gameOver) {
+          ctx.fillStyle = "rgba(0, 0, 0, 0.7)"
+          ctx.fillRect(0, 0, canvas.width, canvas.height)
+          ctx.fillStyle = "#fff"
+          ctx.font = "bold 20px monospace"
+          ctx.textAlign = "center"
+          ctx.fillText("Press Arrow Key to Start", canvas.width / 2, canvas.height / 2)
+          ctx.textAlign = "left"
+        }
       }
       
       const moveSnake = () => {
-        if (dx === 0 && dy === 0) return
+        if (state.dx === 0 && state.dy === 0) return
+        if (state.gameOver) return
         
-        const head = { x: snake[0].x + dx, y: snake[0].y + dy }
+        const head = { x: state.snake[0].x + state.dx, y: state.snake[0].y + state.dy }
         
         // Check collision with walls
         if (head.x < 0 || head.x >= tileCount || head.y < 0 || head.y >= tileCount) {
+          state.gameOver = true
           setGameOver(true)
           return
         }
         
         // Check collision with self
-        if (snake.some(segment => segment.x === head.x && segment.y === head.y)) {
+        if (state.snake.some(segment => segment.x === head.x && segment.y === head.y)) {
+          state.gameOver = true
           setGameOver(true)
           return
         }
         
-        snake.unshift(head)
+        state.snake.unshift(head)
         
         // Check food collision
-        if (head.x === food.x && head.y === food.y) {
-          currentScore += 10
-          setScore(currentScore)
-          food = {
-            x: Math.floor(Math.random() * tileCount),
-            y: Math.floor(Math.random() * tileCount),
-          }
+        if (head.x === state.food.x && head.y === state.food.y) {
+          state.score += 10
+          setScore(state.score)
+          // Place new food not on snake
+          let newFood: { x: number; y: number }
+          do {
+            newFood = {
+              x: Math.floor(Math.random() * tileCount),
+              y: Math.floor(Math.random() * tileCount),
+            }
+          } while (state.snake.some(s => s.x === newFood.x && s.y === newFood.y))
+          state.food = newFood
         } else {
-          snake.pop()
+          state.snake.pop()
         }
       }
       
       const handleKey = (e: KeyboardEvent) => {
+        const state = gameStateRef.current
+        if (state.gameOver) return
+        
         switch (e.key) {
-          case "ArrowUp": if (dy !== 1) { dx = 0; dy = -1 } break
-          case "ArrowDown": if (dy !== -1) { dx = 0; dy = 1 } break
-          case "ArrowLeft": if (dx !== 1) { dx = -1; dy = 0 } break
-          case "ArrowRight": if (dx !== -1) { dx = 1; dy = 0 } break
-          case "Escape": setShowSnake(false); break
+          case "ArrowUp":
+            e.preventDefault()
+            if (state.dy !== 1) { state.dx = 0; state.dy = -1; startedRef.current = true }
+            break
+          case "ArrowDown":
+            e.preventDefault()
+            if (state.dy !== -1) { state.dx = 0; state.dy = 1; startedRef.current = true }
+            break
+          case "ArrowLeft":
+            e.preventDefault()
+            if (state.dx !== 1) { state.dx = -1; state.dy = 0; startedRef.current = true }
+            break
+          case "ArrowRight":
+            e.preventDefault()
+            if (state.dx !== -1) { state.dx = 1; state.dy = 0; startedRef.current = true }
+            break
+          case "Escape":
+            setShowSnake(false)
+            break
         }
       }
       
       window.addEventListener("keydown", handleKey)
       
       const gameLoop = setInterval(() => {
-        if (!gameOver) {
-          moveSnake()
-          drawGame()
-        }
-      }, 100)
+        moveSnake()
+        drawGame()
+      }, 120)
       
       drawGame()
       
@@ -1050,30 +1248,39 @@ export function Terminal({ hideHeader = false }: TerminalProps) {
         clearInterval(gameLoop)
         window.removeEventListener("keydown", handleKey)
       }
-    }, [gameOver])
+    }, []) // Empty deps - game runs once until unmount
     
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90">
+      <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95">
         <div className="text-center">
-          <h2 className="text-2xl font-mono text-primary mb-4">🐍 SNAKE</h2>
+          <h2 className="text-2xl font-mono text-primary mb-4">SNAKE</h2>
           <canvas 
             ref={canvasRef} 
             width={400} 
             height={400} 
-            className="border-2 border-primary/50 rounded"
+            className="border-2 border-primary/50 rounded bg-[#0a0a0f]"
           />
           <p className="text-muted-foreground mt-4 font-mono text-sm">
-            Arrow keys to move • ESC to exit
+            Arrow keys to move | ESC to exit
           </p>
           {gameOver && (
             <div className="mt-4">
-              <p className="text-red-500 font-mono">GAME OVER! Score: {score}</p>
-              <button 
-                onClick={() => setShowSnake(false)}
-                className="mt-2 px-4 py-2 bg-primary text-primary-foreground rounded font-mono text-sm"
-              >
-                Close
-              </button>
+              <p className="text-red-500 font-mono text-lg">GAME OVER!</p>
+              <p className="text-primary font-mono text-xl mt-1">Final Score: {score}</p>
+              <div className="flex gap-2 justify-center mt-3">
+                <button 
+                  onClick={resetGame}
+                  className="px-4 py-2 bg-primary text-primary-foreground rounded font-mono text-sm hover:bg-primary/90 transition-colors cursor-none"
+                >
+                  Play Again
+                </button>
+                <button 
+                  onClick={() => setShowSnake(false)}
+                  className="px-4 py-2 bg-muted text-muted-foreground rounded font-mono text-sm hover:bg-muted/80 transition-colors cursor-none"
+                >
+                  Close
+                </button>
+              </div>
             </div>
           )}
         </div>
@@ -1131,15 +1338,21 @@ export function Terminal({ hideHeader = false }: TerminalProps) {
           
           {/* Input line */}
           {!isTyping && (
-            <div className="flex items-center text-green-400">
-              <span>visitor@soloml:~$&nbsp;</span>
+            <div className={cn(
+              "flex items-center",
+              rgbMode ? "animate-rgb-text" : "text-green-400"
+            )}>
+              <span>{rgbMode ? "RGB@gamer:~$" : "visitor@soloml:~$"}&nbsp;</span>
               <input
                 ref={inputRef}
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                className="terminal-input flex-1 bg-transparent outline-none border-none ring-0 shadow-none focus:outline-none focus:ring-0 focus:border-none text-foreground caret-primary"
+                className={cn(
+                  "terminal-input flex-1 bg-transparent outline-none border-none ring-0 shadow-none focus:outline-none focus:ring-0 focus:border-none caret-primary",
+                  rgbMode ? "animate-rgb-text" : "text-foreground"
+                )}
                 style={{ outline: 'none', border: 'none', boxShadow: 'none' }}
                 autoFocus
                 spellCheck={false}

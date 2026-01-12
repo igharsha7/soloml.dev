@@ -1,34 +1,3 @@
-import type { BlogPost } from './blog-data'
-
-export function generateBlogPostStructuredData(post: BlogPost, url: string) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: post.title,
-    description: post.excerpt,
-    image: `${url}/og-images/${post.slug}.png`,
-    datePublished: new Date(post.date).toISOString(),
-    dateModified: new Date(post.date).toISOString(),
-    author: {
-      '@type': 'Person',
-      name: post.author.name,
-      url: 'https://github.com/igharsha7',
-    },
-    publisher: {
-      '@type': 'Person',
-      name: 'Harshavardhan',
-      url: 'https://github.com/igharsha7',
-    },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': `${url}/blog/${post.slug}`,
-    },
-    articleSection: post.category,
-    keywords: post.tags.join(', '),
-    timeRequired: post.readTime,
-  }
-}
-
 export function generateWebsiteStructuredData(url: string) {
   return {
     '@context': 'https://schema.org',
@@ -40,14 +9,6 @@ export function generateWebsiteStructuredData(url: string) {
       '@type': 'Person',
       name: 'Harshavardhan',
       url: 'https://github.com/igharsha7',
-    },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${url}/blog?search={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
     },
   }
 }

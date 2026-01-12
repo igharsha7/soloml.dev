@@ -27,12 +27,19 @@ const routeMessagePools: Record<string, string[][]> = {
         ["> load portfolio", "> mapping...", "> complete_"],
         ["> scan ./work", "> building...", "> mounted_"],
     ],
-    "/blog": [
-        ["> cd ~/blog", "> parsing mdx...", "> compiled_"],
-        ["> load posts.mdx", "> rendering...", "> ready_"],
-        ["> fetch blog/*", "> processing...", "> loaded_"],
-        ["> cat latest.md", "> formatting...", "> done_"],
-        ["> ls ~/thoughts", "> compiling...", "> rendered_"],
+    "/ask": [
+        ["> cd ~/ask", "> init terminal...", "> ready_"],
+        ["> load shell.tsx", "> spawning...", "> active_"],
+        ["> ./soloML --interactive", "> connecting...", "> online_"],
+        ["> exec terminal", "> loading cmds...", "> done_"],
+        ["> ssh harsha@soloml", "> handshake...", "> connected_"],
+    ],
+    "/learning": [
+        ["> cd ~/learning", "> fetching log...", "> loaded_"],
+        ["> cat learning.json", "> parsing...", "> ready_"],
+        ["> tail -f knowledge.log", "> streaming...", "> live_"],
+        ["> git log --oneline", "> reading...", "> displayed_"],
+        ["> ls ~/brain/*", "> indexing...", "> done_"],
     ],
     default: [
         ["> navigating...", "> loading...", "> ready_"],

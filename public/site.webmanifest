@@ -1,11 +1,11 @@
 {
-  "name": "EINCODE — Ehsan Ghaffar's Digital Laboratory",
-  "short_name": "EINCODE",
-  "description": "A digital workshop where code meets curiosity. Experiments, prototypes, and open-source artifacts by Ehsan Ghaffar.",
+  "name": "soloML — Harshavardhan's Digital Laboratory",
+  "short_name": "soloML",
+  "description": "AI/ML engineer & developer portfolio. Experiments, projects, and insights from the intersection of machine learning and web development.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0ea5e9",
+  "background_color": "#0a0a0f",
+  "theme_color": "#ef4444",
   "icons": [
     {
       "src": "/icon-light-32x32.png",

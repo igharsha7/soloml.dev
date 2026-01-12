@@ -1,10 +1,8 @@
 "use client"
 
 import { cn } from "@/lib/utils"
-import { useState, useRef, useEffect, type ComponentType, type SVGProps } from "react"
+import { useState, useRef, useEffect, memo, type ComponentType, type SVGProps } from "react"
 import Image from "next/image"
-import { motion, useMotionValue, useAnimationFrame } from "framer-motion"
-import { GlowingEffect } from "@/components/ui/glowing-effect"
 
 // Import icons from developer-icons
 import {
@@ -33,8 +31,8 @@ import {
     Prisma,
 } from "developer-icons"
 
-// Local SVG icon component for AI/ML icons
-function LocalIcon({ name, className }: { name: string; className?: string }) {
+// Memoized local SVG icon component
+const LocalIcon = memo(function LocalIcon({ name, className }: { name: string; className?: string }) {
     return (
         <Image
             src={`/icons/${name}.svg`}
@@ -42,9 +40,10 @@ function LocalIcon({ name, className }: { name: string; className?: string }) {
             width={32}
             height={32}
             className={cn("w-8 h-8", className)}
+            loading="lazy"
         />
     )
-}
+})
 
 interface TechItem {
     name: string
@@ -122,61 +121,71 @@ const techCategories: TechCategory[] = [
     },
 ]
 
-function TechCarousel({ category }: { category: TechCategory }) {
+// Memoized tech item component - pure CSS hover, no heavy effects
+const TechItemCard = memo(function TechItemCard({ tech }: { tech: TechItem }) {
+    return (
+        <a
+            href={tech.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/item relative flex-shrink-0 flex items-center gap-3 px-4 py-3 rounded-xl border border-border/50 bg-card/30 backdrop-blur-sm transition-all duration-300 hover:bg-card/60 hover:border-primary/50 hover:scale-105 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/10"
+        >
+            {/* Logo */}
+            <div className="transition-transform duration-300 group-hover/item:scale-110">
+                {tech.Icon ? (
+                    <tech.Icon
+                        className={cn(
+                            "w-8 h-8",
+                            tech.invert && "dark:invert"
+                        )}
+                    />
+                ) : tech.localIcon ? (
+                    <LocalIcon
+                        name={tech.localIcon}
+                        className={tech.invert ? "dark:invert" : undefined}
+                    />
+                ) : null}
+            </div>
+
+            {/* Name */}
+            <span className="font-mono text-sm text-muted-foreground group-hover/item:text-foreground transition-colors whitespace-nowrap">
+                {tech.name}
+            </span>
+        </a>
+    )
+})
+
+// Optimized carousel using CSS animation instead of JS animation frame
+const TechCarousel = memo(function TechCarousel({ category }: { category: TechCategory }) {
     const { title, techs, direction = "left" } = category
-    const [isHovered, setIsHovered] = useState(false)
+    const [isPaused, setIsPaused] = useState(false)
+    const [isVisible, setIsVisible] = useState(false)
     const containerRef = useRef<HTMLDivElement>(null)
-    const [containerWidth, setContainerWidth] = useState(2000)
 
-    // Motion value for smooth x translation
-    const x = useMotionValue(direction === "right" ? -containerWidth / 2 : 0)
-    const speedRef = useRef(direction === "left" ? -60 : 60)
-    const targetSpeedRef = useRef(speedRef.current)
-
-    // Measure container width
+    // Use Intersection Observer to only animate when visible
     useEffect(() => {
-        if (containerRef.current) {
-            const width = containerRef.current.scrollWidth
-            setContainerWidth(width)
-            if (direction === "right") {
-                x.set(-width / 2)
-            }
-        }
-    }, [techs, direction, x])
+        const container = containerRef.current
+        if (!container) return
 
-    // Update target speed based on hover
-    useEffect(() => {
-        targetSpeedRef.current = isHovered
-            ? (direction === "left" ? -15 : 15) // Slow speed when hovered
-            : (direction === "left" ? -60 : 60)  // Normal speed
-    }, [isHovered, direction])
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                setIsVisible(entry.isIntersecting)
+            },
+            { threshold: 0.1 }
+        )
 
-    // Animation loop with smooth deceleration
-    useAnimationFrame((_, delta) => {
-        // Smoothly interpolate current speed towards target speed (creates deceleration effect)
-        const lerpFactor = 0.03 // Lower = smoother/slower transition
-        speedRef.current += (targetSpeedRef.current - speedRef.current) * lerpFactor
-
-        // Update position
-        const currentX = x.get()
-        let newX = currentX + speedRef.current * (delta / 1000)
-
-        // Loop the position seamlessly
-        const halfWidth = containerWidth / 2
-        if (direction === "left" && newX <= -halfWidth) {
-            newX += halfWidth
-        } else if (direction === "right" && newX >= 0) {
-            newX -= halfWidth
-        }
-
-        x.set(newX)
-    })
+        observer.observe(container)
+        return () => observer.disconnect()
+    }, [])
 
     // Duplicate items for seamless loop
     const items = [...techs, ...techs]
 
+    // Calculate animation duration based on number of items (consistent speed)
+    const duration = techs.length * 3 // 3 seconds per item
+
     return (
-        <div className="space-y-4">
+        <div className="space-y-4" ref={containerRef}>
             {/* Category Title */}
             <div className="flex items-center gap-3">
                 <h3 className="font-mono text-sm uppercase tracking-wider text-primary">{title}</h3>
@@ -186,64 +195,35 @@ function TechCarousel({ category }: { category: TechCategory }) {
             {/* Carousel Container */}
             <div
                 className="relative overflow-hidden"
-                onMouseEnter={() => setIsHovered(true)}
-                onMouseLeave={() => setIsHovered(false)}
+                onMouseEnter={() => setIsPaused(true)}
+                onMouseLeave={() => setIsPaused(false)}
             >
                 {/* Gradient Masks */}
                 <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
                 <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
-                {/* Scrolling Container */}
-                <motion.div
-                    ref={containerRef}
-                    className="flex gap-6 py-4 w-max"
-                    style={{ x }}
+                {/* Scrolling Container - CSS Animation */}
+                <div
+                    className={cn(
+                        "flex gap-6 py-4 w-max",
+                        direction === "left" ? "animate-scroll-left" : "animate-scroll-right"
+                    )}
+                    style={{
+                        animationDuration: `${duration}s`,
+                        animationPlayState: isPaused || !isVisible ? 'paused' : 'running',
+                    }}
                 >
                     {items.map((tech, index) => (
-                        <a
-                            key={`${tech.name}-${index}`}
-                            href={tech.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group/item relative flex-shrink-0 flex items-center gap-3 px-4 py-3 rounded-xl border border-border/50 bg-card/30 backdrop-blur-sm transition-all duration-300 hover:bg-card/60 hover:scale-105 hover:-translate-y-1"
-                        >
-                            {/* Glowing Effect */}
-                            <GlowingEffect
-                                spread={40}
-                                glow={true}
-                                disabled={false}
-                                proximity={64}
-                                inactiveZone={0.01}
-                            />
-
-                            {/* Logo */}
-                            <div className="relative z-10 transition-all duration-300">
-                                {tech.Icon ? (
-                                    <tech.Icon
-                                        className={cn(
-                                            "w-8 h-8",
-                                            tech.invert && "dark:invert"
-                                        )}
-                                    />
-                                ) : tech.localIcon ? (
-                                    <LocalIcon
-                                        name={tech.localIcon}
-                                        className={tech.invert ? "dark:invert" : undefined}
-                                    />
-                                ) : null}
-                            </div>
-
-                            {/* Name */}
-                            <span className="relative z-10 font-mono text-sm text-muted-foreground group-hover/item:text-foreground transition-colors whitespace-nowrap">
-                                {tech.name}
-                            </span>
-                        </a>
+                        <TechItemCard 
+                            key={`${tech.name}-${index}`} 
+                            tech={tech} 
+                        />
                     ))}
-                </motion.div>
+                </div>
             </div>
         </div>
     )
-}
+})
 
 export function TechCarouselSection() {
     return (

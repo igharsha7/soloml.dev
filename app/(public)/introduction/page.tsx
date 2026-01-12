@@ -1,11 +1,22 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import { cn } from "@/lib/utils";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
 import { BlurToPressureText } from "@/components/ui/blur-to-pressure-text";
-import { World } from "@/components/ui/github-globe";
 import { Timeline } from "@/components/ui/timeline";
+
+// Dynamic import for Three.js globe (client-side only)
+const World = dynamic(() => import("@/components/ui/github-globe").then(mod => mod.World), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-full flex items-center justify-center">
+      <div className="w-16 h-16 border-4 border-primary/30 border-t-primary rounded-full animate-spin" />
+    </div>
+  )
+});
+
 import {
   Code2,
   Brain,

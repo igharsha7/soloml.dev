@@ -129,28 +129,31 @@ Layout renders:
 ```
 /
 ├── app/                    # Next.js App Router pages
-│   ├── (public)/          # Route group for public pages
-│   │   ├── blog/          # Blog listing and posts
-│   │   ├── introduction/  # Introduction page
-│   │   └── projects/      # Projects page
+│   ├── (public)/          # Route group for public pages (with footer)
+│   │   ├── introduction/  # Introduction page with GitHub globe
+│   │   └── projects/      # Projects listing and detail pages
+│   ├── ask/               # Interactive terminal route (no footer)
 │   ├── layout.tsx         # Root layout with theme provider
 │   ├── page.tsx           # Homepage
 │   └── globals.css        # Global styles and CSS variables
 ├── components/            # React components
-│   ├── ui/                # shadcn/ui base components
+│   ├── ui/                # UI base components
 │   ├── header.tsx         # Navigation header with scroll spy
 │   ├── footer.tsx         # Footer/Connect section
 │   ├── hero-section.tsx   # Hero section with typing animation
 │   ├── skills-section.tsx # Skills display
-│   ├── timeline.tsx       # Timeline/Journey section
 │   ├── projects-grid.tsx  # Projects grid display
-│   ├── custom-cursor.tsx  # Custom mouse cursor
+│   ├── terminal.tsx       # Interactive CLI terminal (~40 commands)
+│   ├── draggable-window.tsx # Multi-window system with dock
+│   ├── custom-cursor.tsx  # Pixel-art mouse cursor
 │   ├── cursor-glow.tsx    # Cursor glow effect
 │   └── scroll-extras.tsx  # Scroll to top button with progress
+├── content/               # Content files
+│   └── projects/          # MDX project files (Contentlayer2)
 ├── lib/                   # Utility functions
 │   ├── utils.ts           # Utility functions (cn helper)
-│   ├── structured-data.ts # SEO structured data
-│   └── blog-data.tsx      # Blog post data
+│   ├── themes.ts          # Terminal theme definitions
+│   └── structured-data.ts # SEO structured data
 └── public/                # Static assets
 ```
 

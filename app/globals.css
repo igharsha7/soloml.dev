@@ -392,6 +392,35 @@
   }
 }
 
+/* Optimized scroll animations - GPU accelerated */
+@keyframes scroll-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes scroll-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-scroll-left {
+  animation: scroll-left linear infinite;
+  will-change: transform;
+}
+
+.animate-scroll-right {
+  animation: scroll-right linear infinite;
+  will-change: transform;
+}
+
 .animate-marquee-left {
   animation: marquee-left 25s linear infinite;
   transition: animation-duration 0.5s ease-out;
@@ -650,32 +679,39 @@ select {
 
 /* RGB Mode animations for Terminal */
 @keyframes rgb-shift {
-  0% { border-color: #ff0000; }
-  16% { border-color: #ff8000; }
-  33% { border-color: #ffff00; }
-  50% { border-color: #00ff00; }
-  66% { border-color: #0080ff; }
-  83% { border-color: #8000ff; }
-  100% { border-color: #ff0000; }
+  0% { border-color: #ff0000; box-shadow: 0 0 20px #ff0000, 0 0 40px #ff000080, inset 0 0 20px #ff000020; }
+  14% { border-color: #ff8000; box-shadow: 0 0 20px #ff8000, 0 0 40px #ff800080, inset 0 0 20px #ff800020; }
+  28% { border-color: #ffff00; box-shadow: 0 0 20px #ffff00, 0 0 40px #ffff0080, inset 0 0 20px #ffff0020; }
+  42% { border-color: #00ff00; box-shadow: 0 0 20px #00ff00, 0 0 40px #00ff0080, inset 0 0 20px #00ff0020; }
+  56% { border-color: #00ffff; box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff80, inset 0 0 20px #00ffff20; }
+  70% { border-color: #0080ff; box-shadow: 0 0 20px #0080ff, 0 0 40px #0080ff80, inset 0 0 20px #0080ff20; }
+  84% { border-color: #8000ff; box-shadow: 0 0 20px #8000ff, 0 0 40px #8000ff80, inset 0 0 20px #8000ff20; }
+  100% { border-color: #ff0000; box-shadow: 0 0 20px #ff0000, 0 0 40px #ff000080, inset 0 0 20px #ff000020; }
 }
 
 @keyframes rgb-text {
-  0% { color: #ff0000; }
-  16% { color: #ff8000; }
-  33% { color: #ffff00; }
-  50% { color: #00ff00; }
-  66% { color: #0080ff; }
-  83% { color: #8000ff; }
-  100% { color: #ff0000; }
+  0% { color: #ff0000; text-shadow: 0 0 10px #ff0000, 0 0 20px #ff000080; }
+  14% { color: #ff8000; text-shadow: 0 0 10px #ff8000, 0 0 20px #ff800080; }
+  28% { color: #ffff00; text-shadow: 0 0 10px #ffff00, 0 0 20px #ffff0080; }
+  42% { color: #00ff00; text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff0080; }
+  56% { color: #00ffff; text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff80; }
+  70% { color: #0080ff; text-shadow: 0 0 10px #0080ff, 0 0 20px #0080ff80; }
+  84% { color: #8000ff; text-shadow: 0 0 10px #8000ff, 0 0 20px #8000ff80; }
+  100% { color: #ff0000; text-shadow: 0 0 10px #ff0000, 0 0 20px #ff000080; }
+}
+
+@keyframes rgb-glow-pulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
 }
 
 .animate-rgb-border {
-  animation: rgb-shift 3s linear infinite;
+  animation: rgb-shift 2s linear infinite, rgb-glow-pulse 1s ease-in-out infinite;
   border-width: 2px;
 }
 
 .animate-rgb-text {
-  animation: rgb-text 3s linear infinite;
+  animation: rgb-text 2s linear infinite;
 }
 
 /* Terminal scrollbar styling */

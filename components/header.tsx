@@ -21,6 +21,7 @@ const navItems = [
   { label: "Home", href: "/", sectionId: null },
   { label: "Skills", href: "/#skills", sectionId: "skills" },
   { label: "Projects", href: "/#projects", sectionId: "projects" },
+  { label: "Learning", href: "/learning", sectionId: null },
   { label: "Connect", href: "/#connect", sectionId: "connect" },
   { label: "Ask", href: "/ask", special: true },
 ]
@@ -43,6 +44,8 @@ export function Header() {
   const isActive = (item: typeof navItems[0]) => {
     // Check if on projects page
     if (item.label === "Projects" && pathname === "/projects") return true
+    // Check if on learning page
+    if (item.label === "Learning" && pathname === "/learning") return true
     // Ask button should NOT be highlighted when on introduction page
     // It already has special styling - no need for active state
     if (item.label === "Ask") return false
