@@ -22,7 +22,7 @@ const navItems = [
   { label: "Skills", href: "/#skills", sectionId: "skills" },
   { label: "Projects", href: "/#projects", sectionId: "projects" },
   { label: "Connect", href: "/#connect", sectionId: "connect" },
-  { label: "Ask", href: "/introduction", special: true },
+  { label: "Ask", href: "/ask", special: true },
 ]
 
 const socialLinks = [

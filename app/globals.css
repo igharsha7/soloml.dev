@@ -647,3 +647,67 @@ textarea,
 select {
   cursor: none !important;
 }
+
+/* RGB Mode animations for Terminal */
+@keyframes rgb-shift {
+  0% { border-color: #ff0000; }
+  16% { border-color: #ff8000; }
+  33% { border-color: #ffff00; }
+  50% { border-color: #00ff00; }
+  66% { border-color: #0080ff; }
+  83% { border-color: #8000ff; }
+  100% { border-color: #ff0000; }
+}
+
+@keyframes rgb-text {
+  0% { color: #ff0000; }
+  16% { color: #ff8000; }
+  33% { color: #ffff00; }
+  50% { color: #00ff00; }
+  66% { color: #0080ff; }
+  83% { color: #8000ff; }
+  100% { color: #ff0000; }
+}
+
+.animate-rgb-border {
+  animation: rgb-shift 3s linear infinite;
+  border-width: 2px;
+}
+
+.animate-rgb-text {
+  animation: rgb-text 3s linear infinite;
+}
+
+/* Terminal scrollbar styling */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(from var(--primary) l c h / 0.2) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: oklch(from var(--primary) l c h / 0.2);
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: oklch(from var(--primary) l c h / 0.4);
+}
+
+/* Terminal input - remove all focus styles */
+.terminal-input,
+.terminal-input:focus,
+.terminal-input:focus-visible,
+.terminal-input:active {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  ring: none !important;
+}
