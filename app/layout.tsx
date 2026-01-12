@@ -35,30 +35,30 @@ export const metadata: Metadata = {
   description:
     "A digital workspace where AI meets infrastructure. Experiments in AI/ML, Cloud, Web3, and Full Stack development by Harshavardhan.",
   keywords: ["AI/ML", "Cloud Architecture", "Web3", "Full Stack", "Harshavardhan", "soloML", "Software Engineering"],
-  authors: [{ name: "Harshavardhan", url: "https://github.com/soloml" }],
+  authors: [{ name: "Harshavardhan", url: "https://github.com/igharsha7" }],
   creator: "Harshavardhan",
   publisher: "Harshavardhan",
-  generator: "v0.app",
+  generator: "Next.js",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "/",
-    title: "soloML — Harshavardhan's Digital Workspace",
+    title: "soloML — Portfolio",
     description:
-      "A digital workspace where AI meets infrastructure. Experiments in AI/ML, Cloud, Web3, and Full Stack development by Harshavardhan.",
+      "A digital potrfolio where AI meets infrastructure. Experiments in AI/ML, Cloud, Web3, and Full Stack development by Harshavardhan.",
     siteName: "soloML",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "soloML — Harshavardhan's Digital Workspace",
+        alt: "soloML — Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "soloML — Harshavardhan's Digital Workspace",
+    title: "soloML — Portfolio",
     description:
       "A digital workspace where AI meets infrastructure. Experiments in AI/ML, Cloud, Web3, and Full Stack.",
     creator: "@soloml",
