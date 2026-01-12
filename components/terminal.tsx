@@ -107,8 +107,7 @@ SOLOML TERMINAL v1.0 - Available Commands
  train            home              Try: sudo, hack, vim,
  predict          intro             coffee, matrix, party,
  gpu              ls                flip, roll, fortune...
- epoch            cd <page>
-                                    Type 'snake' for a game!
+ epoch            cd <page>         Type 'snake' for a game!
 `,
     type: "output",
   }),
@@ -330,7 +329,7 @@ FAVORITE GAMES
 --------------
 * Call of Duty Series (MW, MW2, MW3, Warzone)
 * Counter-Strike 2
-* Open World RPGs
+* Open World RPGs (Witcher 3, Cyberpunk 2077, GTA V)
 * FPS Games in general
 
 Genre preference: If it has guns and explosions, I'm in.
@@ -664,7 +663,11 @@ interface TerminalState {
   rgbMode: boolean
 }
 
-export function Terminal() {
+interface TerminalProps {
+  hideHeader?: boolean
+}
+
+export function Terminal({ hideHeader = false }: TerminalProps) {
   const [lines, setLines] = useState<TerminalLine[]>([
     { type: "ascii", content: ASCII_LOGO },
     { type: "system", content: "Welcome to soloML Terminal v1.0" },
@@ -791,7 +794,7 @@ export function Terminal() {
         "Deploying to production...",
         "",
         "Developer successfully installed!",
-        "Contact: harsha@soloml.dev",
+        "Contact: 05harsha16@gmail.com",
       ]
       
       for (const step of steps) {
@@ -1083,25 +1086,31 @@ export function Terminal() {
       {showSnake && <SnakeGame />}
       <div 
         className={cn(
-          "w-full h-full min-h-[600px] bg-[#0a0a0f] rounded-lg border border-border/50 overflow-hidden font-mono text-sm",
+          "w-full h-full bg-[#0a0a0f] overflow-hidden font-mono text-sm",
+          !hideHeader && "min-h-[600px] rounded-lg border border-border/50",
           rgbMode && "animate-rgb-border"
         )}
         onClick={focusInput}
       >
-        {/* Terminal header */}
-        <div className="flex items-center gap-2 px-4 py-3 bg-[#1a1a24] border-b border-border/50">
-          <div className="flex gap-2">
-            <div className="w-3 h-3 rounded-full bg-red-500" />
-            <div className="w-3 h-3 rounded-full bg-yellow-500" />
-            <div className="w-3 h-3 rounded-full bg-green-500" />
+        {/* Terminal header - only show if not hidden */}
+        {!hideHeader && (
+          <div className="flex items-center gap-2 px-4 py-3 bg-[#1a1a24] border-b border-border/50">
+            <div className="flex gap-2">
+              <div className="w-3 h-3 rounded-full bg-red-500" />
+              <div className="w-3 h-3 rounded-full bg-yellow-500" />
+              <div className="w-3 h-3 rounded-full bg-green-500" />
+            </div>
+            <span className="text-muted-foreground text-xs ml-2">visitor@soloml ~ terminal</span>
           </div>
-          <span className="text-muted-foreground text-xs ml-2">visitor@soloml ~ terminal</span>
-        </div>
+        )}
         
         {/* Terminal content */}
         <div 
           ref={terminalRef}
-          className="p-4 h-[calc(100%-48px)] overflow-y-auto scrollbar-thin scrollbar-thumb-primary/20"
+          className={cn(
+            "p-4 overflow-y-auto scrollbar-thin scrollbar-thumb-primary/20",
+            hideHeader ? "h-full" : "h-[calc(100%-48px)]"
+          )}
         >
           {lines.map((line, i) => (
             <div 
