@@ -18,7 +18,7 @@ const XIcon = ({ className }: { className?: string }) => (
 )
 
 const navItems = [
-  { label: "Home", href: "/#", sectionId: null },
+  { label: "Home", href: "/", sectionId: null },
   { label: "Skills", href: "/#skills", sectionId: "skills" },
   { label: "Projects", href: "/#projects", sectionId: "projects" },
   { label: "Connect", href: "/#connect", sectionId: "connect" },
@@ -50,22 +50,27 @@ export function Header() {
       return activeSection === item.sectionId
     }
     // Home is active when at top of homepage
-    if (item.href === "/#" && pathname === "/" && !activeSection) return true
+    if (item.href === "/" && pathname === "/" && !activeSection) return true
     return false
   }
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (href.startsWith("/#") && pathname === "/") {
+    // Handle Home link when on homepage - smooth scroll to top
+    if (href === "/" && pathname === "/") {
+      e.preventDefault()
+      window.scrollTo({ top: 0, behavior: "smooth" })
+      return
+    }
+
+    // Only handle hash links for sections
+    if (!href.startsWith("/#")) return
+
+    // If already on homepage, handle smooth scroll
+    if (pathname === "/") {
       e.preventDefault()
 
-      // Handle Home case (href="/#") - scroll to top
-      if (href === "/#") {
-        window.scrollTo({ top: 0, behavior: "smooth" })
-        return
-      }
-
       // Handle section navigation (e.g., "/#skills" -> "#skills")
-      const sectionId = href.substring(2) // Remove "/# " to get "skills"
+      const sectionId = href.substring(2) // Remove "/#" to get "skills"
       if (sectionId) {
         const element = document.getElementById(sectionId)
         if (element) {
@@ -73,6 +78,8 @@ export function Header() {
         }
       }
     }
+    // If on another page, let the Link component handle navigation to homepage
+    // The hash will automatically scroll to the section on page load
   }
 
   // Scroll spy to detect which section is in view (homepage only)

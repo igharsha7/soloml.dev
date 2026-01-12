@@ -1,136 +1,191 @@
-"use client"
+"use client";
 
-import { memo, useCallback, useEffect, useRef } from "react"
+import { memo, useCallback, useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
+import { animate } from "motion/react";
 
 interface GlowingEffectProps {
-    spread?: number
-    glow?: boolean
-    disabled?: boolean
-    proximity?: number
-    inactiveZone?: number
-    borderWidth?: number
+    blur?: number;
+    inactiveZone?: number;
+    proximity?: number;
+    spread?: number;
+    variant?: "default" | "white";
+    glow?: boolean;
+    className?: string;
+    disabled?: boolean;
+    movementDuration?: number;
+    borderWidth?: number;
 }
 
-export const GlowingEffect = memo(function GlowingEffect({
-    spread = 40,
-    glow = true,
-    disabled = false,
-    proximity = 64,
-    inactiveZone = 0.01,
-    borderWidth = 1,
-}: GlowingEffectProps) {
-    const containerRef = useRef<HTMLDivElement>(null)
-    const lastPosition = useRef({ x: 0, y: 0 })
-    const animationFrameRef = useRef<number | undefined>(undefined)
+const GlowingEffect = memo(
+    ({
+        blur = 0,
+        inactiveZone = 0.7,
+        proximity = 0,
+        spread = 20,
+        variant = "default",
+        glow = false,
+        className,
+        movementDuration = 2,
+        borderWidth = 1,
+        disabled = true,
+    }: GlowingEffectProps) => {
+        const containerRef = useRef<HTMLDivElement>(null);
+        const lastPosition = useRef({ x: 0, y: 0 });
+        const animationFrameRef = useRef<number>(0);
 
-    const handleMouseMove = useCallback(
-        (e: MouseEvent) => {
-            if (disabled || !containerRef.current) return
+        const handleMove = useCallback(
+            (e?: MouseEvent | { x: number; y: number }) => {
+                if (!containerRef.current) return;
 
-            const container = containerRef.current
-            const parent = container.parentElement
-            if (!parent) return
+                if (animationFrameRef.current) {
+                    cancelAnimationFrame(animationFrameRef.current);
+                }
 
-            const rect = parent.getBoundingClientRect()
-            const x = e.clientX - rect.left
-            const y = e.clientY - rect.top
+                animationFrameRef.current = requestAnimationFrame(() => {
+                    const element = containerRef.current;
+                    if (!element) return;
 
-            // Check if mouse is within proximity
-            const isNear =
-                x >= -proximity &&
-                x <= rect.width + proximity &&
-                y >= -proximity &&
-                y <= rect.height + proximity
+                    const { left, top, width, height } = element.getBoundingClientRect();
+                    const mouseX = e?.x ?? lastPosition.current.x;
+                    const mouseY = e?.y ?? lastPosition.current.y;
 
-            if (!isNear) {
-                container.style.opacity = "0"
-                return
-            }
+                    if (e) {
+                        lastPosition.current = { x: mouseX, y: mouseY };
+                    }
 
-            // Calculate distance from center for inactive zone
-            const centerX = rect.width / 2
-            const centerY = rect.height / 2
-            const distanceFromCenter = Math.sqrt(
-                Math.pow((x - centerX) / rect.width, 2) +
-                Math.pow((y - centerY) / rect.height, 2)
-            )
+                    const center = [left + width * 0.5, top + height * 0.5];
+                    const distanceFromCenter = Math.hypot(
+                        mouseX - center[0],
+                        mouseY - center[1]
+                    );
+                    const inactiveRadius = 0.5 * Math.min(width, height) * inactiveZone;
 
-            if (distanceFromCenter < inactiveZone) {
-                container.style.opacity = "0"
-                return
-            }
+                    if (distanceFromCenter < inactiveRadius) {
+                        element.style.setProperty("--active", "0");
+                        return;
+                    }
 
-            // Smooth position update
-            lastPosition.current = { x, y }
+                    const isActive =
+                        mouseX > left - proximity &&
+                        mouseX < left + width + proximity &&
+                        mouseY > top - proximity &&
+                        mouseY < top + height + proximity;
 
-            if (animationFrameRef.current) {
-                cancelAnimationFrame(animationFrameRef.current)
-            }
+                    element.style.setProperty("--active", isActive ? "1" : "0");
 
-            animationFrameRef.current = requestAnimationFrame(() => {
-                container.style.opacity = "1"
-                container.style.setProperty("--glow-x", `${x}px`)
-                container.style.setProperty("--glow-y", `${y}px`)
-            })
-        },
-        [disabled, proximity, inactiveZone]
-    )
+                    if (!isActive) return;
 
-    const handleMouseLeave = useCallback(() => {
-        if (containerRef.current) {
-            containerRef.current.style.opacity = "0"
-        }
-    }, [])
+                    const currentAngle =
+                        parseFloat(element.style.getPropertyValue("--start")) || 0;
+                    let targetAngle =
+                        (180 * Math.atan2(mouseY - center[1], mouseX - center[0])) /
+                        Math.PI +
+                        90;
 
-    useEffect(() => {
-        const parent = containerRef.current?.parentElement
-        if (!parent) return
+                    const angleDiff = ((targetAngle - currentAngle + 180) % 360) - 180;
+                    const newAngle = currentAngle + angleDiff;
 
-        parent.addEventListener("mousemove", handleMouseMove)
-        parent.addEventListener("mouseleave", handleMouseLeave)
+                    animate(currentAngle, newAngle, {
+                        duration: movementDuration,
+                        ease: [0.16, 1, 0.3, 1],
+                        onUpdate: (value) => {
+                            element.style.setProperty("--start", String(value));
+                        },
+                    });
+                });
+            },
+            [inactiveZone, proximity, movementDuration]
+        );
 
-        return () => {
-            parent.removeEventListener("mousemove", handleMouseMove)
-            parent.removeEventListener("mouseleave", handleMouseLeave)
-            if (animationFrameRef.current) {
-                cancelAnimationFrame(animationFrameRef.current)
-            }
-        }
-    }, [handleMouseMove, handleMouseLeave])
+        useEffect(() => {
+            if (disabled) return;
 
-    if (disabled) return null
+            const handleScroll = () => handleMove();
+            const handlePointerMove = (e: PointerEvent) => handleMove(e);
 
-    return (
-        <div
-            ref={containerRef}
-            className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-xl opacity-0 transition-opacity duration-300"
-            style={{
-                // @ts-ignore
-                "--spread": `${spread}px`,
-                "--border-width": `${borderWidth}px`,
-            }}
-        >
-            {/* Glow effect */}
-            {glow && (
+            window.addEventListener("scroll", handleScroll, { passive: true });
+            document.body.addEventListener("pointermove", handlePointerMove, {
+                passive: true,
+            });
+
+            return () => {
+                if (animationFrameRef.current) {
+                    cancelAnimationFrame(animationFrameRef.current);
+                }
+                window.removeEventListener("scroll", handleScroll);
+                document.body.removeEventListener("pointermove", handlePointerMove);
+            };
+        }, [handleMove, disabled]);
+
+        return (
+            <>
                 <div
-                    className="absolute inset-0"
-                    style={{
-                        background: `radial-gradient(circle ${spread * 2}px at var(--glow-x, 50%) var(--glow-y, 50%), var(--primary) 0%, transparent 70%)`,
-                        opacity: 0.4,
-                    }}
+                    className={cn(
+                        "pointer-events-none absolute -inset-px hidden rounded-[inherit] border opacity-0 transition-opacity",
+                        glow && "opacity-100",
+                        variant === "white" && "border-white",
+                        disabled && "!block"
+                    )}
                 />
-            )}
-            {/* Border glow */}
-            <div
-                className="absolute inset-0 rounded-xl"
-                style={{
-                    background: `radial-gradient(circle ${spread}px at var(--glow-x, 50%) var(--glow-y, 50%), var(--primary) 0%, transparent 70%)`,
-                    mask: `linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)`,
-                    maskComposite: "xor",
-                    WebkitMaskComposite: "xor",
-                    padding: borderWidth,
-                }}
-            />
-        </div>
-    )
-})
+                <div
+                    ref={containerRef}
+                    style={
+                        {
+                            "--blur": `${blur}px`,
+                            "--spread": spread,
+                            "--start": "0",
+                            "--active": "0",
+                            "--glowingeffect-border-width": `${borderWidth}px`,
+                            "--repeating-conic-gradient-times": "5",
+                            "--gradient":
+                                variant === "white"
+                                    ? `repeating-conic-gradient(
+                  from 236.84deg at 50% 50%,
+                  var(--black),
+                  var(--black) calc(25% / var(--repeating-conic-gradient-times))
+                )`
+                                    : `radial-gradient(circle, #ff6b6b 10%, #ff6b6b00 20%),
+                radial-gradient(circle at 40% 40%, #ff4757 5%, #ff475700 15%),
+                radial-gradient(circle at 60% 60%, #ff3838 10%, #ff383800 20%), 
+                radial-gradient(circle at 40% 60%, #e84118 10%, #e8411800 20%),
+                repeating-conic-gradient(
+                  from 236.84deg at 50% 50%,
+                  #ff6b6b 0%,
+                  #ff4757 calc(25% / var(--repeating-conic-gradient-times)),
+                  #ff3838 calc(50% / var(--repeating-conic-gradient-times)), 
+                  #e84118 calc(75% / var(--repeating-conic-gradient-times)),
+                  #ff6b6b calc(100% / var(--repeating-conic-gradient-times))
+                )`,
+                        } as React.CSSProperties
+                    }
+                    className={cn(
+                        "pointer-events-none absolute inset-0 rounded-[inherit] opacity-100 transition-opacity",
+                        glow && "opacity-100",
+                        blur > 0 && "blur-[var(--blur)] ",
+                        className,
+                        disabled && "!hidden"
+                    )}
+                >
+                    <div
+                        className={cn(
+                            "glow",
+                            "rounded-[inherit]",
+                            'after:content-[""] after:rounded-[inherit] after:absolute after:inset-[calc(-1*var(--glowingeffect-border-width))]',
+                            "after:[border:var(--glowingeffect-border-width)_solid_transparent]",
+                            "after:[background:var(--gradient)] after:[background-attachment:fixed]",
+                            "after:opacity-[var(--active)] after:transition-opacity after:duration-300",
+                            "after:[mask-clip:padding-box,border-box]",
+                            "after:[mask-composite:intersect]",
+                            "after:[mask-image:linear-gradient(#0000,#0000),conic-gradient(from_calc((var(--start)-var(--spread))*1deg),#00000000_0deg,#fff,#00000000_calc(var(--spread)*2deg))]"
+                        )}
+                    />
+                </div>
+            </>
+        );
+    }
+);
+
+GlowingEffect.displayName = "GlowingEffect";
+
+export { GlowingEffect };
