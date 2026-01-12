@@ -43,8 +43,9 @@ export function Header() {
   const isActive = (item: typeof navItems[0]) => {
     // Check if on projects page
     if (item.label === "Projects" && pathname === "/projects") return true
-    // Check if on introduction page - only highlight "Ask"
-    if (item.label === "Ask" && pathname === "/introduction") return true
+    // Ask button should NOT be highlighted when on introduction page
+    // It already has special styling - no need for active state
+    if (item.label === "Ask") return false
     // Check scroll spy for homepage sections
     if (pathname === "/" && item.sectionId) {
       return activeSection === item.sectionId

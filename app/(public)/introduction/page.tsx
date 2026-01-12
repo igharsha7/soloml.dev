@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
 import { BlurToPressureText } from "@/components/ui/blur-to-pressure-text";
+import { World } from "@/components/ui/github-globe";
+import { Timeline } from "@/components/ui/timeline";
 import {
   Code2,
   Brain,
@@ -22,7 +24,8 @@ import {
   Zap,
   Heart,
   Terminal,
-  PlayCircle
+  PlayCircle,
+  Download
 } from "lucide-react";
 import Link from "next/link";
 
@@ -115,109 +118,66 @@ export default function IntroductionPage() {
                   <MessageSquare className="h-4 w-4" />
                   <span>Let&apos;s Talk</span>
                 </Link>
+                <a
+                  href="/resume.pdf"
+                  download="Harshavardhan_Resume.pdf"
+                  className="group inline-flex items-center gap-2 rounded-xl border border-primary/50 bg-primary/10 px-6 py-3 font-mono text-sm text-primary transition-all duration-300 hover:bg-primary/20 hover:border-primary"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>Resume</span>
+                </a>
               </div>
             </div>
 
-            {/* Profile Picture - Takes 2 columns */}
+            {/* GitHub-style Globe - Takes 2 columns */}
             <div className={cn(
               "lg:col-span-2 relative flex justify-center opacity-0",
               isVisible && "animate-fade-in-up stagger-2"
             )}>
-              <div className="relative w-[320px] h-[420px]">
-                {/* Neural Network Background */}
-                <svg
-                  className="absolute inset-0 w-full h-full opacity-40"
-                  viewBox="0 0 320 420"
-                  fill="none"
-                >
-                  {/* Animated nodes */}
-                  {[
-                    { cx: 40, cy: 60 }, { cx: 160, cy: 30 }, { cx: 280, cy: 70 },
-                    { cx: 30, cy: 180 }, { cx: 290, cy: 160 },
-                    { cx: 50, cy: 300 }, { cx: 270, cy: 290 },
-                    { cx: 40, cy: 380 }, { cx: 160, cy: 400 }, { cx: 280, cy: 370 },
-                  ].map((node, i) => (
-                    <g key={i}>
-                      <circle
-                        cx={node.cx}
-                        cy={node.cy}
-                        r="4"
-                        fill="#ff4444"
-                        className="animate-pulse"
-                        style={{ animationDelay: `${i * 200}ms` }}
-                      />
-                      <circle
-                        cx={node.cx}
-                        cy={node.cy}
-                        r="8"
-                        fill="none"
-                        stroke="#ff4444"
-                        strokeWidth="1"
-                        opacity="0.3"
-                      />
-                    </g>
-                  ))}
-                  {/* Connecting lines */}
-                  <g stroke="#ff4444" strokeWidth="1" opacity="0.2">
-                    <line x1="40" y1="60" x2="160" y2="30" />
-                    <line x1="160" y1="30" x2="280" y2="70" />
-                    <line x1="40" y1="60" x2="30" y2="180" />
-                    <line x1="280" y1="70" x2="290" y2="160" />
-                    <line x1="30" y1="180" x2="50" y2="300" />
-                    <line x1="290" y1="160" x2="270" y2="290" />
-                    <line x1="50" y1="300" x2="40" y2="380" />
-                    <line x1="270" y1="290" x2="280" y2="370" />
-                    <line x1="40" y1="380" x2="160" y2="400" />
-                    <line x1="160" y1="400" x2="280" y2="370" />
-                    {/* Cross connections */}
-                    <line x1="30" y1="180" x2="290" y2="160" opacity="0.1" />
-                    <line x1="50" y1="300" x2="270" y2="290" opacity="0.1" />
-                  </g>
-                </svg>
+              <div className="relative w-[400px] h-[400px]">
+                {/* Ambient glow behind */}
+                <div className="absolute inset-0 bg-gradient-radial from-primary/30 via-primary/10 to-transparent blur-2xl scale-110 opacity-60" />
 
-                {/* Ambient red glow */}
-                <div className="absolute inset-0 bg-gradient-radial from-primary/20 via-transparent to-transparent blur-2xl scale-110" />
-
-                {/* Profile Image Container */}
-                <div className="relative z-10 w-full h-full flex items-center justify-center">
-                  {/* Image with duotone effect */}
-                  <div
-                    className="relative"
-                    style={{
-                      filter: "drop-shadow(0 0 40px rgba(255, 68, 68, 0.4)) drop-shadow(0 0 80px rgba(255, 68, 68, 0.2))"
+                {/* GitHub Globe */}
+                <div className="w-full h-full">
+                  <World
+                    globeConfig={{
+                      pointSize: 2,
+                      globeColor: "#0a0a1a",
+                      showAtmosphere: true,
+                      atmosphereColor: "#ff4444",
+                      atmosphereAltitude: 0.2,
+                      emissive: "#220011",
+                      emissiveIntensity: 0.15,
+                      shininess: 0.9,
+                      polygonColor: "rgba(255,200,200,1)",
+                      ambientLight: "#ffffff",
+                      directionalLeftLight: "#ffffff",
+                      directionalTopLight: "#ffffff",
+                      pointLight: "#ffffff",
+                      arcTime: 2000,
+                      arcLength: 0.9,
+                      rings: 2,
+                      maxRings: 4,
+                      autoRotate: true,
+                      autoRotateSpeed: 0.2,
+                      initialPosition: { lat: 17.38, lng: 78.48 },
                     }}
-                  >
-                    {/* Grayscale base layer */}
-                    <img
-                      src="/profile-picture.png"
-                      alt="Harshavardhan"
-                      className="w-[300px] h-auto max-h-[420px] object-contain relative"
-                      style={{
-                        filter: "grayscale(100%) contrast(1.15) brightness(0.95)",
-                      }}
-                    />
-                    {/* Red tint overlay - only affects the image pixels */}
-                    <img
-                      src="/profile-picture.png"
-                      alt=""
-                      aria-hidden="true"
-                      className="absolute inset-0 w-[300px] h-auto max-h-[420px] object-contain pointer-events-none"
-                      style={{
-                        filter: "grayscale(100%) contrast(1.15) brightness(0.95) sepia(100%) hue-rotate(-15deg) saturate(3)",
-                        mixBlendMode: "soft-light",
-                        opacity: 0.6,
-                      }}
-                    />
-                  </div>
+                    data={[
+                      // Arcs connecting to Hyderabad, India (17.38, 78.48)
+                      { order: 1, startLat: 40.7128, startLng: -74.006, endLat: 17.38, endLng: 78.48, arcAlt: 0.3, color: "#ff4444" }, // NYC
+                      { order: 2, startLat: 51.5074, startLng: -0.1278, endLat: 17.38, endLng: 78.48, arcAlt: 0.25, color: "#ff6666" }, // London
+                      { order: 3, startLat: 35.6762, startLng: 139.6503, endLat: 17.38, endLng: 78.48, arcAlt: 0.2, color: "#ff4444" }, // Tokyo
+                      { order: 4, startLat: 37.7749, startLng: -122.4194, endLat: 17.38, endLng: 78.48, arcAlt: 0.35, color: "#ff8888" }, // SF
+                      { order: 5, startLat: 1.3521, startLng: 103.8198, endLat: 17.38, endLng: 78.48, arcAlt: 0.15, color: "#ff6666" }, // Singapore
+                      { order: 6, startLat: -33.8688, startLng: 151.2093, endLat: 17.38, endLng: 78.48, arcAlt: 0.28, color: "#ff4444" }, // Sydney
+                      { order: 7, startLat: 52.52, startLng: 13.405, endLat: 17.38, endLng: 78.48, arcAlt: 0.22, color: "#ff8888" }, // Berlin
+                      { order: 8, startLat: 28.6139, startLng: 77.209, endLat: 17.38, endLng: 78.48, arcAlt: 0.08, color: "#ff6666" }, // Delhi
+                      { order: 9, startLat: 19.076, startLng: 72.8777, endLat: 17.38, endLng: 78.48, arcAlt: 0.06, color: "#ff4444" }, // Mumbai
+                      { order: 10, startLat: 12.9716, startLng: 77.5946, endLat: 17.38, endLng: 78.48, arcAlt: 0.05, color: "#ff8888" }, // Bangalore
+                    ]}
+                  />
                 </div>
-
-                {/* Scanlines overlay */}
-                <div
-                  className="absolute inset-0 z-20 pointer-events-none opacity-[0.02]"
-                  style={{
-                    backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.5) 2px, rgba(255,255,255,0.5) 4px)",
-                  }}
-                />
 
                 {/* Info card overlay */}
                 <div className="absolute -bottom-2 -left-6 z-50 rounded-xl border border-border/50 bg-card/90 backdrop-blur-md p-4 shadow-xl">
@@ -328,49 +288,142 @@ export default function IntroductionPage() {
                   <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary mb-6">
                     The Journey So Far
                   </p>
-                  <div className="relative">
-                    <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-primary/50 to-transparent" />
-
-                    <div className="space-y-8">
-                      {[
-                        {
-                          period: "Early Days",
-                          title: "First Lines of Code",
-                          description: "Started with HTML/CSS, broke things, learned from mistakes. The feedback loop was addictive.",
-                          icon: Terminal,
-                        },
-                        {
-                          period: "Discovery",
-                          title: "Found My Passion in AI/ML",
-                          description: "Trained my first model, saw it make predictions, and was hooked. The idea that machines could learn fascinated me.",
-                          icon: Brain,
-                        },
-                        {
-                          period: "2023 - Present",
-                          title: "GITAM & Beyond",
-                          description: "Pursuing CSE with AI/ML specialization. Started leading the GitHub Community. Attending every tech meetup I could find.",
-                          icon: GraduationCap,
-                        },
-                        {
-                          period: "Now",
-                          title: "Building in Public",
-                          description: "Working on multiple projects, learning something new every day, and sharing the journey with the community.",
-                          icon: Zap,
-                        },
-                      ].map((item) => (
-                        <div key={item.title} className="relative pl-12">
-                          <div className="absolute left-0 top-0 w-8 h-8 rounded-full bg-card border-2 border-primary/50 flex items-center justify-center">
-                            <item.icon className="h-4 w-4 text-primary" />
+                  <Timeline
+                    data={[
+                      {
+                        title: "2018",
+                        content: (
+                          <div className="space-y-4">
+                            <div className="flex items-center gap-3 mb-2">
+                              <Terminal className="h-5 w-5 text-primary" />
+                              <h4 className="text-lg font-semibold">First Lines of Python</h4>
+                            </div>
+                            <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
+                              Started learning <span className="text-foreground font-medium">Python</span> in school.
+                              The moment &quot;Hello World&quot; printed on my screen, I was hooked. This was the beginning
+                              of something that would completely change my life.
+                            </p>
+                            <div className="flex gap-2 flex-wrap">
+                              <span className="px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-xs font-mono text-primary">Python</span>
+                              <span className="px-3 py-1 rounded-full bg-secondary/50 border border-border text-xs font-mono text-muted-foreground">School</span>
+                            </div>
                           </div>
-                          <div className="pt-0.5">
-                            <p className="font-mono text-xs text-muted-foreground mb-1">{item.period}</p>
-                            <h3 className="font-bold text-lg mb-2">{item.title}</h3>
-                            <p className="text-muted-foreground text-sm leading-relaxed">{item.description}</p>
+                        ),
+                      },
+                      {
+                        title: "2019-2021",
+                        content: (
+                          <div className="space-y-4">
+                            <div className="flex items-center gap-3 mb-2">
+                              <Cpu className="h-5 w-5 text-primary" />
+                              <h4 className="text-lg font-semibold">Deep Dive into Tech</h4>
+                            </div>
+                            <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
+                              Fell down the YouTube rabbit hole watching <span className="text-foreground font-medium">LTT, MKBHD,
+                                and tech reviewers</span>. Built my first PC, learned about hardware,
+                              networking, and how computers actually work. This hands-on curiosity would later
+                              help me understand what happens &quot;under the hood&quot; when training ML models.
+                            </p>
+                            <div className="flex gap-2 flex-wrap">
+                              <span className="px-3 py-1 rounded-full bg-secondary/50 border border-border text-xs font-mono text-muted-foreground">Hardware</span>
+                              <span className="px-3 py-1 rounded-full bg-secondary/50 border border-border text-xs font-mono text-muted-foreground">PC Building</span>
+                              <span className="px-3 py-1 rounded-full bg-secondary/50 border border-border text-xs font-mono text-muted-foreground">Networking</span>
+                            </div>
                           </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                        ),
+                      },
+                      {
+                        title: "2023",
+                        content: (
+                          <div className="space-y-4">
+                            <div className="flex items-center gap-3 mb-2">
+                              <GraduationCap className="h-5 w-5 text-primary" />
+                              <h4 className="text-lg font-semibold">GITAM University</h4>
+                            </div>
+                            <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
+                              Joined <span className="text-foreground font-medium">GITAM University</span> for
+                              Computer Science with AI/ML specialization. The structured learning combined with
+                              my self-taught foundation created a powerful combination. Started attending tech
+                              events and meetups, getting exposure to different domains.
+                            </p>
+                            <div className="flex gap-2 flex-wrap">
+                              <span className="px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-xs font-mono text-primary">AI/ML</span>
+                              <span className="px-3 py-1 rounded-full bg-secondary/50 border border-border text-xs font-mono text-muted-foreground">CSE</span>
+                              <span className="px-3 py-1 rounded-full bg-secondary/50 border border-border text-xs font-mono text-muted-foreground">Events</span>
+                            </div>
+                          </div>
+                        ),
+                      },
+                      {
+                        title: "2024",
+                        content: (
+                          <div className="space-y-4">
+                            <div className="flex items-center gap-3 mb-2">
+                              <Brain className="h-5 w-5 text-primary" />
+                              <h4 className="text-lg font-semibold">First ML Model</h4>
+                            </div>
+                            <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
+                              Built my first real ML model — a <span className="text-foreground font-medium">Stock Price Predictor
+                                using Linear Regression</span> for my Python course project. Watching the model actually
+                              make predictions on data it had never seen before was magical. This sparked a deeper
+                              interest in machine learning.
+                            </p>
+                            <div className="flex gap-2 flex-wrap">
+                              <span className="px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-xs font-mono text-primary">Machine Learning</span>
+                              <span className="px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-xs font-mono text-primary">Linear Regression</span>
+                              <span className="px-3 py-1 rounded-full bg-secondary/50 border border-border text-xs font-mono text-muted-foreground">Python</span>
+                            </div>
+                          </div>
+                        ),
+                      },
+                      {
+                        title: "2025",
+                        content: (
+                          <div className="space-y-4">
+                            <div className="flex items-center gap-3 mb-2">
+                              <Github className="h-5 w-5 text-primary" />
+                              <h4 className="text-lg font-semibold">GitHub Community Lead</h4>
+                            </div>
+                            <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
+                              Became the <span className="text-foreground font-medium">Lead of GitHub Community GITAM</span>.
+                              Now helping fellow students navigate the tech landscape, organizing workshops, and building
+                              a community of developers who learn and grow together.
+                            </p>
+                            <div className="flex gap-2 flex-wrap">
+                              <span className="px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-xs font-mono text-primary">Community Lead</span>
+                              <span className="px-3 py-1 rounded-full bg-secondary/50 border border-border text-xs font-mono text-muted-foreground">GitHub</span>
+                              <span className="px-3 py-1 rounded-full bg-secondary/50 border border-border text-xs font-mono text-muted-foreground">Leadership</span>
+                            </div>
+                          </div>
+                        ),
+                      },
+                      {
+                        title: "Now",
+                        content: (
+                          <div className="space-y-4">
+                            <div className="flex items-center gap-3 mb-2">
+                              <Zap className="h-5 w-5 text-primary" />
+                              <h4 className="text-lg font-semibold">Building in Public</h4>
+                            </div>
+                            <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
+                              Working on multiple projects across the stack — building <span className="text-foreground font-medium">modern websites,
+                                diving deep into LLMs, RAG systems, and multi-agent architectures</span>. Also learning
+                              <span className="text-foreground font-medium"> cloud infrastructure and system design</span>.
+                              The curiosity that started in 2018 has only grown stronger.
+                            </p>
+                            <div className="flex gap-2 flex-wrap">
+                              <span className="px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-xs font-mono text-primary">LLMs</span>
+                              <span className="px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-xs font-mono text-primary">RAG</span>
+                              <span className="px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-xs font-mono text-primary">Multi-Agent</span>
+                              <span className="px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-xs font-mono text-primary">Web Dev</span>
+                              <span className="px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-xs font-mono text-primary">Cloud</span>
+                              <span className="px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-xs font-mono text-primary">System Design</span>
+                            </div>
+                          </div>
+                        ),
+                      },
+                    ]}
+                  />
                 </div>
               </div>
             )}
