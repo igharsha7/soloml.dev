@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type JSX } from "react";
 import { Color, Scene, Fog, PerspectiveCamera, Vector3 } from "three";
 import ThreeGlobe from "three-globe";
 import { useThree, Canvas, extend } from "@react-three/fiber";
@@ -9,14 +9,12 @@ import countries from "@/data/globe.json";
 
 extend({ ThreeGlobe });
 
-// Extend JSX IntrinsicElements for ThreeGlobe
-declare global {
-    namespace JSX {
-        interface IntrinsicElements {
-            threeGlobe: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
-                ref?: React.Ref<ThreeGlobe>;
-            };
-        }
+// Type declaration for ThreeGlobe JSX element
+declare module '@react-three/fiber' {
+    interface ThreeElements {
+        threeGlobe: JSX.IntrinsicElements['mesh'] & {
+            ref?: React.Ref<ThreeGlobe>;
+        };
     }
 }
 
@@ -132,7 +130,7 @@ function Globe({ globeConfig, data }: WorldProps) {
 
         for (let i = 0; i < arcs.length; i++) {
             const arc = arcs[i];
-            const rgb = hexToRgb(arc.color) as { r: number; g: number; b: number };
+            const rgb = hexToRgb(arc.color);
             points.push({
                 size: defaultProps.pointSize,
                 order: arc.order,
@@ -185,7 +183,10 @@ function Globe({ globeConfig, data }: WorldProps) {
             .arcStartLng((d) => (d as { startLng: number }).startLng * 1)
             .arcEndLat((d) => (d as { endLat: number }).endLat * 1)
             .arcEndLng((d) => (d as { endLng: number }).endLng * 1)
-            .arcColor((e: unknown) => (e as { color: string }).color)
+            .arcColor((e: unknown) => {
+                const color = (e as { color: string }).color;
+                return typeof color === 'string' ? color : '#ff4444';
+            })
             .arcAltitude((e) => (e as { arcAlt: number }).arcAlt * 1)
             .arcStroke(() => [0.32, 0.28, 0.3][Math.round(Math.random() * 2)])
             .arcDashLength(defaultProps.arcLength)
@@ -193,17 +194,17 @@ function Globe({ globeConfig, data }: WorldProps) {
             .arcDashGap(15)
             .arcDashAnimateTime(() => defaultProps.arcTime);
 
+        // Disable points at arc endpoints (the glowing dots)
         globeRef.current
-            .pointsData(globeData)
-            .pointColor((e) => (e as { color: string }).color)
+            .pointsData([])
             .pointsMerge(true)
             .pointAltitude(0.0)
-            .pointRadius(2);
+            .pointRadius(0);
 
+        // Disable ring animations
         globeRef.current
             .ringsData([])
-            .ringColor((e: unknown) => (t: number) => e as string)
-            .ringMaxRadius(defaultProps.maxRings)
+            .ringMaxRadius(0)
             .ringPropagationSpeed(RING_PROPAGATION_SPEED)
             .ringRepeatPeriod(
                 (defaultProps.arcTime * defaultProps.arcLength) / defaultProps.rings
@@ -222,25 +223,6 @@ function Globe({ globeConfig, data }: WorldProps) {
             .labelDotRadius(0.8)
             .labelAltitude(0.01);
     };
-
-    useEffect(() => {
-        if (!globeRef.current || !globeData) return;
-
-        const interval = setInterval(() => {
-            if (!globeRef.current || !globeData) return;
-            numbersOfRings = genRandomNumbers(
-                0,
-                data.length,
-                Math.floor((data.length * 4) / 5)
-            );
-
-            globeRef.current.ringsData(
-                globeData.filter((_, i) => numbersOfRings.includes(i))
-            );
-        }, 2000);
-
-        return () => clearInterval(interval);
-    }, [globeData]);
 
     return (
         <>
@@ -304,7 +286,14 @@ export function World({ globeConfig, data }: WorldProps) {
     );
 }
 
-function hexToRgb(hex: string) {
+function hexToRgb(hex: string): { r: number; g: number; b: number } {
+    // Default fallback color (red)
+    const defaultColor = { r: 255, g: 68, b: 68 };
+    
+    if (!hex || typeof hex !== 'string') {
+        return defaultColor;
+    }
+    
     const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
     hex = hex.replace(shorthandRegex, (_, r, g, b) => r + r + g + g + b + b);
     const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
@@ -314,7 +303,7 @@ function hexToRgb(hex: string) {
             g: parseInt(result[2], 16),
             b: parseInt(result[3], 16),
         }
-        : null;
+        : defaultColor;
 }
 
 function genRandomNumbers(min: number, max: number, count: number) {
